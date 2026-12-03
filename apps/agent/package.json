@@ -1,0 +1,17 @@
+{
+  "name": "perennis-agent",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "perennis-agent": "./src/main.ts"
+  },
+  "dependencies": {
+    "@perennis/agent": "workspace:*",
+    "@perennis/mcp": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/providers": "workspace:*",
+    "@perennis/sdk": "workspace:*",
+    "@perennis/storage": "workspace:*",
+    "zod": "4.1.12"
+  }
+}

@@ -1,0 +1,4 @@
+webassembly published a release notes (item 5).
+In version 5.12, the query planner leaks handles for idle sockets across time zone changes.
+Separately, the tracing hooks reorders empty manifests with strict mode enabled.
+Operators should enable the compatibility shim and review webassembly_option_5 before upgrading.

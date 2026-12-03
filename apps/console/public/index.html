@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perennis 控制台</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="ops-shell">
+    <nav class="ops-nav" aria-label="运维导航">
+      <a class="ops-brand" href="#/">Perennis</a>
+      <div id="ops-links"></div>
+    </nav>
+    <main id="ops-page" class="ops-page"></main>
+    <div id="runtime-page" hidden>
+  <header class="top">
+    <div class="identity">
+      <span class="pulse" id="pulse" aria-hidden="true"></span>
+      <div>
+        <h1 id="identity">Perennis</h1>
+        <p id="state-line">连接中…</p>
+      </div>
+    </div>
+    <div class="budget" title="每次模型请求消耗 1 个单位">
+      <span class="label">今日预算</span>
+      <span class="bar"><i id="budget-bar"></i></span>
+      <b id="budget-text">–</b>
+    </div>
+    <div class="controls">
+      <button type="button" id="btn-config" aria-haspopup="dialog">配置</button>
+      <button type="button" id="btn-pause">暂停</button>
+      <button type="button" id="btn-resume">恢复</button>
+      <button type="button" id="btn-stop" class="danger">停止</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="面板">
+    <button type="button" data-tab="chat" aria-pressed="true">对话</button>
+    <button type="button" data-tab="side" aria-pressed="false">状态与动态</button>
+  </nav>
+
+  <main class="layout" data-active="chat">
+    <section class="chat panel" data-panel="chat" aria-label="对话">
+      <div class="now">
+        <span class="now-label">此刻</span>
+        <p id="now-text">读取中…</p>
+      </div>
+      <ol class="thread" id="thread" aria-live="polite"></ol>
+      <form class="composer" id="composer">
+        <div class="mode" role="radiogroup" aria-label="发送方式">
+          <label><input type="radio" name="mode" value="chat" checked> 聊天</label>
+          <label title="作为一条观察交给他，由他判断要不要定目标去做"><input type="radio" name="mode" value="observe"> 交给他处理</label>
+        </div>
+        <div class="input-row">
+          <textarea id="input" rows="2" maxlength="4000" placeholder="问问他在做什么…" aria-label="消息"></textarea>
+          <button type="submit" id="send">发送</button>
+        </div>
+        <p class="hint" id="hint"></p>
+      </form>
+    </section>
+
+    <aside class="side panel" data-panel="side" aria-label="状态与动态">
+      <div class="side-tabs" role="tablist" aria-label="侧栏">
+        <button type="button" role="tab" data-view="status" aria-selected="true">状态</button>
+        <button type="button" role="tab" data-view="feed" aria-selected="false">目标与动态</button>
+      </div>
+      <div class="side-view status-view" data-view="status">
+        <section class="card">
+          <h2>健康 <span class="badge" id="health-badge"></span></h2>
+          <dl class="facts" id="health-facts"></dl>
+          <ul class="alerts" id="alerts"></ul>
+        </section>
+        <section class="card">
+          <h2>此刻在做什么</h2>
+          <div id="activity"></div>
+        </section>
+        <section class="card">
+          <h2>当前能力 <button type="button" class="link" id="caps-edit">修改</button></h2>
+          <p class="config-meta" id="config-meta"></p>
+          <div id="caps"></div>
+        </section>
+        <section class="card">
+          <h2>
+            今日用量
+            <select id="usage-metric" aria-label="用量指标">
+              <option value="units">预算单位</option>
+              <option value="requests">模型请求</option>
+              <option value="tokens">tokens</option>
+              <option value="wakes">思考次数</option>
+            </select>
+          </h2>
+          <dl class="facts usage-totals" id="usage-totals"></dl>
+          <div class="chart" id="usage-chart" role="img" aria-label="今日每小时用量"></div>
+        </section>
+      </div>
+      <div class="side-view feed-view" data-view="feed" hidden>
+        <section class="card goals-card">
+          <h2>目标 <span class="count" id="goal-count"></span></h2>
+          <ul class="goals" id="goals"><li class="empty">还没有目标</li></ul>
+        </section>
+        <section class="card timeline-card">
+          <h2>
+            动态
+            <select id="filter" aria-label="筛选动态">
+              <option value="all">全部</option>
+              <option value="think">思考</option>
+              <option value="goal">目标</option>
+              <option value="act">行动</option>
+              <option value="perceive">感知</option>
+              <option value="life">生命周期</option>
+            </select>
+          </h2>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+    </div>
+  </div>
+
+  <div class="gate" id="gate" hidden>
+    <div class="gate-box">
+      <h2>需要访问令牌</h2>
+      <p>请用 <code>pnpm perennis console</code> 打印的完整链接打开本页，链接里带着令牌。</p>
+    </div>
+  </div>
+  <div class="drawer" id="config" role="dialog" aria-modal="true" aria-labelledby="config-title" hidden>
+    <form class="drawer-box" id="config-form" novalidate>
+      <header class="drawer-head">
+        <h2 id="config-title">配置</h2>
+        <button type="button" class="link" id="config-close" aria-label="关闭">关闭</button>
+      </header>
+      <div class="drawer-body">
+        <section class="field-group">
+          <h3>每日预算</h3>
+          <p class="help">每次模型请求消耗 1 个单位，按 UTC 自然日重置。修改后立即生效。</p>
+          <div class="row">
+            <input type="number" id="cfg-budget" min="0" step="1" inputmode="numeric" aria-label="每日预算单位">
+            <button type="button" id="cfg-budget-unlimited">不限</button>
+            <button type="button" id="cfg-budget-save" class="primary">保存预算</button>
+          </div>
+        </section>
+
+        <section class="field-group">
+          <h3>工具权限</h3>
+          <p class="help">勾选后他才能使用对应工具。下方各项改动点「应用配置」后，常驻进程会在当前一轮结束时重建并生效。</p>
+          <label class="check"><input type="checkbox" id="cap-runtimeStatus"> <span><b>读取运行状态</b><small>read_runtime_status：身份、生命周期、预算</small></span></label>
+          <label class="check"><input type="checkbox" id="cap-sourceSnapshots"> <span><b>读取订阅源快照</b><small>read_source_snapshot：订阅源抓回的条目原文</small></span></label>
+          <label class="check"><input type="checkbox" id="cap-notes"> <span><b>笔记读写</b><small>search_notes、read_note、write_note、update_note；需要笔记工作区</small></span></label>
+          <div class="sub" data-needs="cap-notes">
+            <label>笔记工作区目录<input type="text" id="cfg-notes-workspace" placeholder="例如 ./.perennis/workspace" spellcheck="false"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="cap-memory"> <span><b>长期记忆</b><small>memory_search、memory_read、memory_expand；需要模型配置文件</small></span></label>
+          <label class="check"><input type="checkbox" id="cap-skills"> <span><b>技能</b><small>skill_search、skill_describe，并开启技能学习；需要模型配置文件</small></span></label>
+        </section>
+
+        <section class="field-group">
+          <h3>订阅源</h3>
+          <p class="help">运行时按间隔抓取 RSS/Atom，新条目作为观察交给他。需要「读取订阅源快照」或「笔记读写」。</p>
+          <div id="cfg-feeds" class="feeds"></div>
+          <button type="button" id="cfg-feed-add">添加订阅源</button>
+        </section>
+
+        <section class="field-group">
+          <h3>监控文件</h3>
+          <p class="help">文件内容变化时生成观察，他可用 read_observed_file 核对。最大 64 KiB 的 UTF-8 文本。</p>
+          <label>工作区目录<input type="text" id="cfg-watch-workspace" placeholder="绝对路径，或相对常驻进程当前目录" spellcheck="false"></label>
+          <label>文件（每行一个，工作区内的相对路径）<textarea id="cfg-watch-files" rows="3" spellcheck="false" placeholder="monitoring-baseline.md"></textarea></label>
+        </section>
+
+        <section class="field-group">
+          <h3>模型与决策</h3>
+          <label>网关地址<input type="url" id="cfg-gateway" spellcheck="false"></label>
+          <label>模型 ID<input type="text" id="cfg-model" spellcheck="false"></label>
+          <label>模型配置文件（开记忆或技能时必填）<input type="text" id="cfg-profile" spellcheck="false" placeholder="profile.mjs 的路径"></label>
+          <label>决策策略
+            <input type="text" id="cfg-decision" list="decision-options" spellcheck="false" placeholder="留空：每条观察立即唤醒">
+            <datalist id="decision-options">
+              <option value="immediate">每条观察立即单独唤醒</option>
+              <option value="perennis">注意力策略：按价值和预算决定何时唤醒</option>
+              <option value="cron-15m">每 15 分钟批量唤醒一次</option>
+              <option value="cron-60m">每 60 分钟批量唤醒一次</option>
+            </datalist>
+          </label>
+          <p class="help">网关密钥只从常驻进程的环境变量 PERENNIS_GATEWAY_API_KEY 读取，不在这里配置。</p>
+        </section>
+      </div>
+      <footer class="drawer-foot">
+        <p class="form-status" id="config-status" role="status"></p>
+        <button type="button" id="config-reset">还原</button>
+        <button type="submit" class="primary" id="config-apply">应用配置</button>
+      </footer>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="/ops.js"></script>
+</body>
+</html>

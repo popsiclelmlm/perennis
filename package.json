@@ -1,0 +1,20 @@
+{
+  "name": "perennis",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": { "node": ">=22.22.0" },
+  "scripts": {
+    "perennis": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts",
+    "demo:kiroween": "node scripts/kiroween-demo.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts",
+    "check": "pnpm typecheck && pnpm test",
+    "perennis-agent": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning apps/agent/src/main.ts",
+    "perennis-governor": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning apps/governor/src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.11",
+    "typescript": "5.9.3"
+  }
+}

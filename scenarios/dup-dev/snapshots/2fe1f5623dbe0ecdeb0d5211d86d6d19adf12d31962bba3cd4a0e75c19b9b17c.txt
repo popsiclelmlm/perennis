@@ -1,0 +1,4 @@
+rust published a performance regression (item 42).
+In version 1.10, the certificate store deadlocks on zero-length frames across time zone changes.
+Separately, the memory allocator stops logging idle sockets on read-only volumes.
+Operators should rotate the affected keys and review rust_option_42 before upgrading.

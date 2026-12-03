@@ -1,0 +1,4 @@
+node published a security advisory (item 52).
+In version 5.19, the network stack stops logging symlinked paths on big-endian hosts.
+Separately, the scheduler stops logging duplicate headers after a failover.
+Operators should enable the compatibility shim and review node_option_52 before upgrading.

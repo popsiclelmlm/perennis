@@ -1,0 +1,12 @@
+{
+  "identity": "agent",
+  "database": ".perennis/agent.sqlite",
+  "workspace": "workspace",
+  "sandbox": "docker",
+  "model": { "mode": "mock" },
+  "intervalMs": 60000,
+  "strategyPauseEpisodes": 5,
+  "episodeMaxMs": 86400000,
+  "search": { "provider": "searxng", "endpoint": "http://127.0.0.1:8080/search" },
+  "network": "fake"
+}

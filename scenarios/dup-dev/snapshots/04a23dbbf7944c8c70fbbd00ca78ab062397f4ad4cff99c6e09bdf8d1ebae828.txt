@@ -1,0 +1,4 @@
+kubernetes published a deprecation notice (item 34).
+In version 1.18, the certificate store stops logging empty manifests on big-endian hosts.
+Separately, the parser eagerly compacts sparse files when the cache is cold.
+Operators should clear the local cache and review kubernetes_option_34 before upgrading.

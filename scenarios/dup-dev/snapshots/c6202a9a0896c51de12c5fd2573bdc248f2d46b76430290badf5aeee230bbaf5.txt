@@ -1,0 +1,4 @@
+linux published a design proposal (item 54).
+In version 5.15, the garbage collector no longer retries idle sockets with strict mode enabled.
+Separately, the connection pool stops logging sparse files with tracing disabled.
+Operators should enable the compatibility shim and review linux_option_54 before upgrading.

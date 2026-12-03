@@ -1,0 +1,10 @@
+node_modules/
+.perennis/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+cassettes/live/
+secrets/
+.env
+workspace/
+/self/

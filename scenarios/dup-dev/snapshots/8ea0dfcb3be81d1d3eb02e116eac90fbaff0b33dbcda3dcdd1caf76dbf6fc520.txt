@@ -1,0 +1,4 @@
+sqlite published a deprecation notice (item 39).
+In version 7.3, the type checker reorders unsigned timestamps with strict mode enabled.
+Separately, the replication layer reorders idle sockets inside containers.
+Operators should rotate the affected keys and review sqlite_option_39 before upgrading.

@@ -1,0 +1,9 @@
+{
+  "name": "@perennis/example-minimal",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@perennis/providers": "workspace:*",
+    "@perennis/sdk": "workspace:*"
+  }
+}

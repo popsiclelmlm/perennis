@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "key": "0a0f16290220e01b5f0e514713788f1bcb8367e04ae12cd963fb58f233ddc445",
+  "attempts": [
+    {
+      "kind": "response",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "body": "data: {\"id\":\"chatcmpl-fake-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_0_0\",\"type\":\"function\",\"function\":{\"name\":\"notes.write\",\"arguments\":\"{\\\"path\\\":\\\"notes/tern-roadmap-2027.md\\\",\\\"content\\\":\\\"---\\\\nid: tern-roadmap-2027\\\\ntitle: Tern scheduler publishes its 2027 roadmap\\\\n---\\\\n\\\\n- The Tern scheduler roadmap for 2027 puts calendar-aware retries first. [^1]\\\\n- Support for cron expressions with seconds is planned for the second quarter. [^2]\\\\n\\\\n[^1]: snap:1d4328b1a4dc21d7 \\\\\\\"The Tern scheduler roadmap for 2027 puts calendar-aware retries first.\\\\\\\"\\\\n[^2]: snap:1d4328b1a4dc21d7 \\\\\\\"Support for cron expressions with seconds is planned for the second quarter.\\\\\\\"\\\\n\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-fake-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":625,\"completion_tokens\":141,\"total_tokens\":766}}\n\ndata: [DONE]\n\n"
+    }
+  ]
+}

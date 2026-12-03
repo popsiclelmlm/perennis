@@ -1,0 +1,4 @@
+postgres published a release notes (item 82).
+In version 3.9, the job runner eagerly compacts symlinked paths when the cache is cold.
+Separately, the tracing hooks misreports negative offsets after a failover.
+Operators should enable the compatibility shim and review postgres_option_82 before upgrading.

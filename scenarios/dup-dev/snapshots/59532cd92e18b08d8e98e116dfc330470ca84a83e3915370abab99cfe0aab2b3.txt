@@ -1,0 +1,4 @@
+kubernetes published a performance regression (item 9).
+In version 6.17, the parser reorders concurrent migrations behind a proxy.
+Separately, the build cache caches stale expired leases after a failover.
+Operators should audit the custom plugins and review kubernetes_option_9 before upgrading.

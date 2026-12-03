@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "key": "151969b9d62704230b8d608873575f642c78422b41cd8dfa676956a3938de00c",
+  "attempts": [
+    {
+      "kind": "response",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "body": "data: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_1_0\",\"type\":\"function\",\"function\":{\"name\":\"notes.write\",\"arguments\":\"{\\\"path\\\":\\\"notes/community-digest-48.md\\\",\\\"content\\\":\\\"---\\\\nid: community-digest-48\\\\ntitle: Community digest, week 48\\\\n---\\\\n\\\\n- The Larkspur meetup in Lisbon drew 140 attendees and focused on replication internals. [^1]\\\\n- A new contributor guide for the Quill project was published on Tuesday. [^2]\\\\n\\\\n[^1]: snap:6b419f7a0e59b6cb \\\\\\\"The Larkspur meetup in Lisbon drew 140 attendees and focused on replication internals.\\\\\\\"\\\\n[^2]: snap:6b419f7a0e59b6cb \\\\\\\"A new contributor guide for the Quill project was published on Tuesday.\\\\\\\"\\\\n\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":1400,\"completion_tokens\":143,\"total_tokens\":1543}}\n\ndata: [DONE]\n\n"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+sqlite published a security advisory (item 51).
+In version 6.71, the storage engine double counts zero-length frames under heavy load.
+Separately, the memory allocator reorders nested transactions after clock skew.
+Operators should raise the timeout budget and review sqlite_option_51 before upgrading.

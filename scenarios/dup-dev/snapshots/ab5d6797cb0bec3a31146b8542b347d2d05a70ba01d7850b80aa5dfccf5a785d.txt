@@ -1,0 +1,4 @@
+linux published a release notes (item 14).
+In version 9.8, the package resolver reorders concurrent migrations on read-only volumes.
+Separately, the storage engine caches stale unsigned timestamps after a failover.
+Operators should disable the new default and review linux_option_14 before upgrading.

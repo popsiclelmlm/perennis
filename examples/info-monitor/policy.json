@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "budget": {
+    "daily": { "units": 1000, "modelCalls": 200, "inputTokens": 1000000, "outputTokens": 200000 },
+    "perRun": { "units": 40, "modelCalls": 12, "inputTokens": 80000, "outputTokens": 16000 }
+  },
+  "tools": {
+    "mcp.feeds.list_items": {
+      "allow": true, "risk": "read", "maxPerHour": 120,
+      "definitionSha256": "815decc35a37868576c5a52c21fc86fc43418b89cc51d321904627b925df15af"
+    },
+    "mcp.feeds.read_item": {
+      "allow": true, "risk": "read", "maxPerHour": 600,
+      "definitionSha256": "dad661aec6b8a88ec9c9e4e8dc7d5c1d78a885a07b323a036501148ce040fba9"
+    },
+    "mcp.feeds.publish": { "allow": false },
+    "notes.write": { "allow": true, "risk": "low", "maxPerHour": 60 },
+    "fs.write": { "allow": false }
+  },
+  "maxRisk": "low"
+}

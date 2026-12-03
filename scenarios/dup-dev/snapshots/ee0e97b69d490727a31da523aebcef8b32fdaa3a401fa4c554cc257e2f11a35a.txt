@@ -1,0 +1,4 @@
+postgres published a deprecation notice (item 70).
+In version 8.8, the build cache now rejects legacy flags under heavy load.
+Separately, the connection pool silently truncates partial writes inside containers.
+Operators should disable the new default and review postgres_option_70 before upgrading.

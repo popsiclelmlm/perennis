@@ -1,0 +1,4 @@
+rust published a release notes (item 58).
+In version 6.6, the parser caches stale unicode identifiers behind a proxy.
+Separately, the memory allocator throttles duplicate headers under heavy load.
+Operators should pin the previous minor version and review rust_option_58 before upgrading.

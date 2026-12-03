@@ -1,0 +1,16 @@
+{
+  "name": "@perennis/cli",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@perennis/console": "workspace:*",
+    "@perennis/kernel": "workspace:*",
+    "@perennis/lab": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/providers": "workspace:*",
+    "@perennis/runtime": "workspace:*",
+    "@perennis/sdk": "workspace:*",
+    "@perennis/storage": "workspace:*",
+    "zod": "4.1.12"
+  }
+}

@@ -1,0 +1,4 @@
+typescript published a performance regression (item 85).
+In version 6.19, the query planner silently truncates partial writes after a failover.
+Separately, the query planner silently truncates unsigned timestamps on big-endian hosts.
+Operators should patch the client libraries and review typescript_option_85 before upgrading.

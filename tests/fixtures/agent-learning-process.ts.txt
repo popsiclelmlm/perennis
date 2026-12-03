@@ -1,0 +1,51 @@
+import { join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { events, recordAgentEvent } from '@perennis/agent';
+import { cassetteFetch, MockCognitionProvider } from '@perennis/providers';
+import { readConfig } from './config.ts';
+import { openAgent } from './runner.ts';
+
+const [database, selfDirectory, workspace, mode] = process.argv.slice(2);
+const replay = cassetteFetch({ dir: join(import.meta.dirname, 'learning-cassette'), mode: 'replay' });
+const scenario = await (await replay('https://fixture.invalid/scenarios/learning')).json();
+let storage;
+const provider = new MockCognitionProvider(({ prompt, turn }) => {
+  const requests = events(storage, 'app.capability.requested');
+  const motivation = requests[0]?.id;
+  const mayPropose = mode === 'propose' && motivation && !events(storage, 'app.self.proposed').length;
+  if (prompt.startsWith('PLAN:')) {
+    const tools = ['self.inspect', 'learning.update', ...(mayPropose ? ['self.edit', 'self.propose'] : [])];
+    return { text: JSON.stringify({
+      ...scenario.plan, steps: tools.map((tool) => ({ tool, purpose: 'Run fixture step' })),
+    }) };
+  }
+  if (prompt.startsWith('EXECUTE:')) {
+    if (turn === 0) return { toolCalls: scenario.actions };
+    if (turn === 1 && mayPropose) return { toolCalls: [
+      ...scenario.patch.map((file) => ({ name: 'self.edit', args: file })),
+      { name: 'self.propose', args: { ...scenario.proposal, motivation } },
+    ] };
+    return { text: 'Fixture steps finished.' };
+  }
+  return { text: JSON.stringify(scenario.reflection) };
+});
+const config = { ...readConfig(), identity: 'learn-fixture', database, selfDirectory, workspace, sandbox: 'fake', intervalMs: 150 };
+const agent = await openAgent(config, 's3', { restartStopped: true, adapters: { provider } });
+storage = agent.storage;
+const lifecycle = { pid: process.pid, codeVersion: agent.version };
+recordAgentEvent(storage, 'app.agent.started', lifecycle);
+try {
+  while (agent.host.status().mode === 'running') {
+    const result = await agent.episode();
+    if (result.status === 'failed') {
+      process.exitCode = 1;
+      break;
+    }
+    await sleep(config.intervalMs);
+  }
+} finally {
+  const { Storage } = await import('@perennis/storage');
+  await agent.close();
+  const final = new Storage(database);
+  try { recordAgentEvent(final, 'app.agent.closed', lifecycle); } finally { final.close(); }
+}

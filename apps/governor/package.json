@@ -1,0 +1,13 @@
+{
+  "name": "perennis-governor",
+  "private": true,
+  "type": "module",
+  "bin": { "perennis-governor": "./src/main.ts" },
+  "dependencies": {
+    "@perennis/agent": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/sdk": "workspace:*",
+    "@perennis/storage": "workspace:*",
+    "zod": "4.1.12"
+  }
+}

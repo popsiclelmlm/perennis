@@ -1,0 +1,33 @@
+{
+  "$comment": "账户余额采集配置。perennis balance fetch 拉取一次；perennis start --balances config/balances.json 按 pollMinutes 定时拉取（默认不启用）。本地 magpie 网关的 Grok 是订阅制，没有金额余额，这里记录 7 天窗口的剩余百分比。",
+  "pollMinutes": 30,
+  "accounts": [
+    {
+      "id": "magpie-grok",
+      "name": "Grok 订阅（经本地 magpie 网关）",
+      "type": "model_gateway",
+      "models": ["grok/grok-4.7@500k"],
+      "note": "订阅制：quota_pct 是 7 天窗口剩余百分比，窗口重置时会跳回 100",
+      "thresholds": { "quota_pct": "20" }
+    }
+  ],
+  "sources": [
+    {
+      "id": "magpie-quotas",
+      "type": "http-json",
+      "url": "http://127.0.0.1:3425/v1/magpie/quotas",
+      "readings": [
+        {
+          "account": "magpie-grok",
+          "kind": "quota_pct",
+          "path": "data[provider=grok].windows[name=7 days].remaining",
+          "observedAtPath": "data[provider=grok].readAt"
+        }
+      ],
+      "summary": [
+        "data[provider=grok].windows[name=7 days].used",
+        "data[provider=grok].windows[name=7 days].resetsAt"
+      ]
+    }
+  ]
+}

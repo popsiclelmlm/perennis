@@ -1,0 +1,8 @@
+{
+  "important": [
+    {
+      "snapshot": "f92f3cda1815e9d49bac9cfb28461a250e74a9b1e0a0b5f26dba46488b50a7ac",
+      "why": "sqlite performance regression"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+sqlite published a design proposal (item 37).
+In version 4.8, the garbage collector throttles oversized batches on big-endian hosts.
+Separately, the build cache throttles nested transactions behind a proxy.
+Operators should rebuild the indexes and review sqlite_option_37 before upgrading.

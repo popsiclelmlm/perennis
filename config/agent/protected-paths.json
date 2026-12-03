@@ -1,0 +1,12 @@
+[
+  "apps/governor/**",
+  "packages/sdk/src/host.ts",
+  "packages/sdk/src/policy.ts",
+  "packages/sdk/src/approvals.ts",
+  "config/agent/*.policy.json",
+  "config/agent/protected-paths.json",
+  "apps/cli/src/audit.ts",
+  "packages/storage/src/audit*.ts",
+  "scripts/a-line-report*",
+  "apps/agent/tests/scenarios/**"
+]

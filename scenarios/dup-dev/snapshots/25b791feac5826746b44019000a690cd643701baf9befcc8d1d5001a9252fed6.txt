@@ -1,0 +1,4 @@
+postgres published a deprecation notice (item 75).
+In version 9.9, the scheduler eagerly compacts sparse files under heavy load.
+Separately, the garbage collector reorders duplicate headers on read-only volumes.
+Operators should run the migration in two phases and review postgres_option_75 before upgrading.

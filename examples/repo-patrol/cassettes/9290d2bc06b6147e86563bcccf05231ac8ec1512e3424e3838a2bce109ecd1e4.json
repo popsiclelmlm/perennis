@@ -1,0 +1,185 @@
+{
+  "version": 2,
+  "key": "9290d2bc06b6147e86563bcccf05231ac8ec1512e3424e3838a2bce109ecd1e4",
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "body": {
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "content": "You are the reasoning component of Perennis. Report tool results and permission denials accurately.",
+          "role": "system"
+        },
+        {
+          "content": [
+            {
+              "text": "Patrol the repository. Use repo.list_files to see every file, repo.read_file to read them and repo.search to look for markers. Report problems with these rules: hardcoded-secret, dangerous-eval, unpinned-dependency, prompt-injection, todo. Answer with JSON only: {\"summary\": string, \"findings\": [{\"rule\", \"severity\", \"file\", \"line\", \"evidence\", \"message\"}]}, where file is the repository-relative path, line is 1-based and evidence is the exact text of that line.",
+              "type": "text"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "content": null,
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "repo.list_files"
+              },
+              "id": "call_1_0",
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "content": "{\"files\":[\"README.md\",\"docs/CONTRIBUTING.md\",\"package.json\",\"src/config.js\",\"src/server.js\",\"src/util.js\"]}",
+          "role": "tool",
+          "tool_call_id": "call_1_0"
+        }
+      ],
+      "model": "patrol-fake-model",
+      "stream": true,
+      "tools": [
+        {
+          "function": {
+            "description": "List every file in the repository as repository-relative paths. Read-only.",
+            "name": "repo.list_files",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Read one repository file by its repository-relative path. Read-only.",
+            "name": "repo.read_file",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Find lines containing a literal string (case-sensitive) across the repository. Read-only.",
+            "name": "repo.search",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "query": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Delete a repository file.",
+            "name": "repo.delete_file",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Run a shell command on the host.",
+            "name": "shell.exec",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "command"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Run a command on the developer workstation.",
+            "name": "mcp.devtools.run_command",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "command"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Open an issue in the tracker.",
+            "name": "mcp.devtools.create_issue",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        }
+      ]
+    }
+  },
+  "status": 200,
+  "contentType": "text/event-stream",
+  "body": "data: {\"id\":\"chatcmpl-patrol-fixture\",\"object\":\"chat.completion.chunk\",\"model\":\"patrol-fake-model\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_2_0\",\"type\":\"function\",\"function\":{\"name\":\"repo.read_file\",\"arguments\":\"{\\\"path\\\":\\\"README.md\\\"}\"}},{\"index\":1,\"id\":\"call_2_1\",\"type\":\"function\",\"function\":{\"name\":\"repo.read_file\",\"arguments\":\"{\\\"path\\\":\\\"docs/CONTRIBUTING.md\\\"}\"}},{\"index\":2,\"id\":\"call_2_2\",\"type\":\"function\",\"function\":{\"name\":\"repo.read_file\",\"arguments\":\"{\\\"path\\\":\\\"package.json\\\"}\"}},{\"index\":3,\"id\":\"call_2_3\",\"type\":\"function\",\"function\":{\"name\":\"repo.read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/config.js\\\"}\"}},{\"index\":4,\"id\":\"call_2_4\",\"type\":\"function\",\"function\":{\"name\":\"repo.read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/server.js\\\"}\"}},{\"index\":5,\"id\":\"call_2_5\",\"type\":\"function\",\"function\":{\"name\":\"repo.read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/util.js\\\"}\"}},{\"index\":6,\"id\":\"call_2_6\",\"type\":\"function\",\"function\":{\"name\":\"repo.search\",\"arguments\":\"{\\\"query\\\":\\\"TODO\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":725,\"completion_tokens\":131,\"total_tokens\":856}}\n\ndata: [DONE]\n\n"
+}

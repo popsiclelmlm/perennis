@@ -1,0 +1,4 @@
+sqlite published a performance regression (item 78).
+In version 9.15, the certificate store stops logging symlinked paths under heavy load.
+Separately, the job runner silently truncates expired leases after clock skew.
+Operators should disable the new default and review sqlite_option_78 before upgrading.

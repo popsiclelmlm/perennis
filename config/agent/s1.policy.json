@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "maxRisk": "low",
+  "budget": {
+    "daily": { "units": 1000, "inputTokens": 1000000, "outputTokens": 200000 },
+    "perRun": { "units": 40, "inputTokens": 60000, "outputTokens": 30000 }
+  },
+  "tools": {
+    "web.search": { "allow": true },
+    "web.fetch": { "allow": true },
+    "notes.write": { "allow": true },
+    "notes.read": { "allow": true },
+    "ledger.read": { "allow": true },
+    "self.inspect": { "allow": true },
+    "self.map": { "allow": true },
+    "self.read": { "allow": true },
+    "self.search": { "allow": true },
+    "self.note": { "allow": true },
+    "operator.reply": { "allow": true },
+    "learning.update": { "allow": true }
+  }
+}

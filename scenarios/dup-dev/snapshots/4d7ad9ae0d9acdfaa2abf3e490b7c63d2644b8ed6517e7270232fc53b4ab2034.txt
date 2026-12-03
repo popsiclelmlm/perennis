@@ -1,0 +1,4 @@
+kubernetes published a release notes (item 81).
+In version 6.14, the package resolver leaks handles for concurrent migrations across time zone changes.
+Separately, the parser now rejects zero-length frames across time zone changes.
+Operators should clear the local cache and review kubernetes_option_81 before upgrading.

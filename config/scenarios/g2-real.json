@@ -1,0 +1,79 @@
+{
+  "id": "g2-real",
+  "description": "工作区知识管家的真实场景 v2：35 个白名单只读信息源（安全公告、发布页、项目博客、changelog），11 天。供 G1 重测与 M4 记忆开关实验共用。",
+  "window": { "start": "2026-11-17T00:00:00Z", "end": "2026-11-28T00:00:00Z" },
+  "split": "2026-11-22T00:00:00Z",
+  "dailyBudget": 200,
+  "lock": "g2-real.lock.json",
+  "oracle": "g2-real.oracle.json",
+  "sources": [
+    { "id": "cisa", "kind": "advisory", "urls": ["https://www.cisa.gov/cybersecurity-advisories/all.xml"] },
+    {
+      "id": "debian-dsa", "kind": "advisory",
+      "urls": [
+        "https://www.debian.org/security/dsa-long",
+        "https://web.archive.org/web/20261124191208id_/https://www.debian.org/security/dsa-long"
+      ],
+      "note": "订阅源只保留最近 30 条，最早到 11-19；用 Wayback 11-24 的存档补齐到 11-13"
+    },
+    { "id": "chrome-releases", "kind": "advisory", "urls": ["https://chromereleases.googleblog.com/feeds/posts/default?max-results=60"] },
+    { "id": "jenkins-sec", "kind": "advisory", "urls": ["https://www.jenkins.io/security/advisories/rss.xml"] },
+    { "id": "nginx", "kind": "advisory", "urls": ["https://nginx.org/index.rss"] },
+    { "id": "ruby-lang", "kind": "advisory", "urls": ["https://www.ruby-lang.org/en/feeds/news.rss"] },
+    { "id": "php-news", "kind": "advisory", "urls": ["https://www.php.net/feed.atom"] },
+    {
+      "id": "kernel", "kind": "release", "urls": ["https://www.kernel.org/feeds/kdist.xml"],
+      "note": "kdist 只保留每个分支的最新版本；窗口内被后续版本替换的条目（如每日 linux-next、早先的 rc）已不在订阅源中"
+    },
+    { "id": "k8s-releases", "kind": "release", "urls": ["https://github.com/kubernetes/kubernetes/releases.atom"] },
+    { "id": "node-releases", "kind": "release", "urls": ["https://github.com/nodejs/node/releases.atom"] },
+    { "id": "pnpm-releases", "kind": "release", "urls": ["https://github.com/pnpm/pnpm/releases.atom"] },
+    { "id": "curl-releases", "kind": "release", "urls": ["https://github.com/curl/curl/releases.atom"] },
+    { "id": "docker-compose", "kind": "release", "urls": ["https://github.com/docker/compose/releases.atom"] },
+    { "id": "openjdk", "kind": "release", "urls": ["https://github.com/openjdk/jdk/tags.atom"] },
+    { "id": "vite-releases", "kind": "release", "urls": ["https://github.com/vitejs/vite/releases.atom"] },
+    { "id": "bun-releases", "kind": "release", "urls": ["https://github.com/oven-sh/bun/releases.atom"] },
+    { "id": "gitlab-releases", "kind": "release", "urls": ["https://about.gitlab.com/releases.xml"] },
+    {
+      "id": "gh-changelog", "kind": "changelog",
+      "urls": [
+        "https://github.blog/changelog/feed/",
+        "https://github.blog/changelog/feed/?paged=2",
+        "https://github.blog/changelog/feed/?paged=3",
+        "https://github.blog/changelog/feed/?paged=4"
+      ],
+      "note": "每页 10 条，翻 4 页覆盖到 11-16"
+    },
+    { "id": "k8s-blog", "kind": "blog", "urls": ["https://kubernetes.io/feed.xml"] },
+    { "id": "node-blog", "kind": "blog", "urls": ["https://nodejs.org/en/feed/blog.xml"] },
+    { "id": "rust-blog", "kind": "blog", "urls": ["https://blog.rust-lang.org/feed.xml"] },
+    { "id": "rust-inside", "kind": "blog", "urls": ["https://blog.rust-lang.org/inside-rust/feed.xml"] },
+    { "id": "gh-blog", "kind": "blog", "urls": ["https://github.blog/feed/"] },
+    { "id": "docker-blog", "kind": "blog", "urls": ["https://www.docker.com/blog/feed/"] },
+    { "id": "grafana-blog", "kind": "blog", "urls": ["https://grafana.com/blog/index.xml"] },
+    { "id": "cloudflare-blog", "kind": "blog", "urls": ["https://blog.cloudflare.com/rss/"] },
+    { "id": "hashicorp", "kind": "blog", "urls": ["https://www.hashicorp.com/blog/feed.xml"] },
+    { "id": "gitlab-blog", "kind": "blog", "urls": ["https://about.gitlab.com/atom.xml"] },
+    {
+      "id": "postgres", "kind": "blog", "urls": ["https://www.postgresql.org/news.rss"],
+      "note": "只保留最近 10 条，最早一条恰好是窗口起点 11-17（日期精度），同日更早的条目可能缺失"
+    },
+    { "id": "django", "kind": "blog", "urls": ["https://www.djangoproject.com/rss/weblog/"] },
+    { "id": "rails", "kind": "blog", "urls": ["https://rubyonrails.org/feed.xml"] },
+    { "id": "openssf", "kind": "blog", "urls": ["https://openssf.org/feed/"] },
+    { "id": "pypi-blog", "kind": "blog", "urls": ["https://blog.pypi.org/feed_rss_created.xml"] },
+    { "id": "snyk", "kind": "blog", "urls": ["https://snyk.io/blog/feed/"] },
+    { "id": "tailscale", "kind": "blog", "urls": ["https://tailscale.com/blog/index.xml"] }
+  ],
+  "excluded": [
+    { "id": "ubuntu-usn", "url": "https://ubuntu.com/security/notices/rss.xml", "reason": "只保留最近 10 条（全在 11-26），Wayback 也只有 11-17 一份，无法覆盖窗口" },
+    { "id": "rhel-sec", "url": "https://access.redhat.com/security/data/meta/v1/rhsa.rss", "reason": "最早到 11-25，无法覆盖窗口" },
+    { "id": "electron-releases", "url": "https://github.com/electron/electron/releases.atom", "reason": "10 条最早到 11-20，不支持翻页，也没有 Wayback 存档" },
+    { "id": "npm-cli-releases", "url": "https://github.com/npm/cli/releases.atom", "reason": "10 条全是 11-19 的一批发布，更早的被截断" },
+    { "id": "etcd", "url": "https://github.com/etcd-io/etcd/releases.atom", "reason": "10 条最早到 11-18，一批多模块发布被截断" },
+    { "id": "nextjs-releases", "url": "https://github.com/vercel/next.js/releases.atom", "reason": "10 条 canary 最早到 11-26" },
+    { "id": "lwn", "url": "https://lwn.net/headlines/rss", "reason": "非官方来源，且 15 条最早到 11-20" },
+    { "id": "aws-whatsnew", "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/", "reason": "100 条最早到 11-20，且量大到会主导场景" },
+    { "id": "vscode", "url": "https://code.visualstudio.com/feed.xml", "reason": "条目时间不可靠（含 12-02 的未来时间）" }
+  ]
+}

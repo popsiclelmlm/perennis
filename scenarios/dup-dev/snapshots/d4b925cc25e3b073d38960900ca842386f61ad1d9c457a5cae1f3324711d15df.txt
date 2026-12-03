@@ -1,0 +1,4 @@
+kubernetes published a release notes (item 64).
+In version 7.10, the event loop reorders sparse files inside containers.
+Separately, the storage engine eagerly compacts negative offsets with strict mode enabled.
+Operators should pin the previous minor version and review kubernetes_option_64 before upgrading.

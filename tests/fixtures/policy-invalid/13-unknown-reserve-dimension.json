@@ -1,0 +1,1 @@
+{ "version": 2, "budget": { "daily": { "units": 100 } }, "tools": { "repo.read": { "allow": true, "reserve": { "dollars": 1 } } }, "maxRisk": "read" }

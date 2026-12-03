@@ -1,0 +1,4 @@
+node published a performance regression (item 33).
+In version 3.8, the network stack double counts oversized batches with strict mode enabled.
+Separately, the storage engine double counts zero-length frames with strict mode enabled.
+Operators should enable the compatibility shim and review node_option_33 before upgrading.

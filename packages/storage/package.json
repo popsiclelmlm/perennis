@@ -1,0 +1,7 @@
+{
+  "name": "@perennis/storage",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": { "@perennis/protocol": "workspace:*" }
+}

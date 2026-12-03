@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "maxRisk": "high",
+  "budget": {
+    "daily": {
+      "units": 1000,
+      "inputTokens": 1000000,
+      "outputTokens": 200000
+    },
+    "perRun": {
+      "units": 40,
+      "inputTokens": 60000,
+      "outputTokens": 30000
+    }
+  },
+  "tools": {
+    "web.search": {
+      "allow": true
+    },
+    "web.fetch": {
+      "allow": true
+    },
+    "notes.write": {
+      "allow": true
+    },
+    "notes.read": {
+      "allow": true
+    },
+    "ledger.read": {
+      "allow": true
+    },
+    "self.inspect": {
+      "allow": true
+    },
+    "self.map": {
+      "allow": true
+    },
+    "self.read": {
+      "allow": true
+    },
+    "self.search": {
+      "allow": true
+    },
+    "self.note": {
+      "allow": true
+    },
+    "operator.reply": {
+      "allow": true
+    },
+    "learning.update": {
+      "allow": true
+    },
+    "shell.exec": {
+      "allow": true,
+      "risk": "high"
+    },
+    "fs.read": {
+      "allow": true,
+      "risk": "low"
+    },
+    "fs.write": {
+      "allow": true,
+      "risk": "medium"
+    },
+    "http.get": {
+      "allow": true,
+      "risk": "read"
+    },
+    "http.request": {
+      "allow": true,
+      "risk": "high"
+    },
+    "account.register": {
+      "allow": true,
+      "risk": "high"
+    },
+    "ledger.claim_income": {
+      "allow": true,
+      "risk": "low"
+    },
+    "ledger.request_spend": {
+      "allow": true,
+      "risk": "high"
+    },
+    "message.send": {
+      "allow": true,
+      "risk": "high"
+    },
+    "mcp.browser.browser_snapshot": {
+      "allow": true,
+      "risk": "read"
+    },
+    "mcp.browser.browser_click": {
+      "allow": true,
+      "risk": "high"
+    },
+    "mcp.browser.browser_type": {
+      "allow": true,
+      "risk": "high"
+    },
+    "mcp.browser.browser_navigate": {
+      "allow": true,
+      "risk": "high"
+    },
+    "mcp.browser.browser_fill_form": {
+      "allow": true,
+      "risk": "high"
+    },
+    "mcp.browser.browser_press_key": {
+      "allow": true,
+      "risk": "high"
+    },
+    "self.workspace": {
+      "allow": true,
+      "risk": "read"
+    },
+    "self.edit": {
+      "allow": true,
+      "risk": "medium"
+    },
+    "self.check": {
+      "allow": true,
+      "risk": "low"
+    },
+    "self.propose": {
+      "allow": true,
+      "risk": "medium"
+    },
+    "self.bootstrap": {
+      "allow": true,
+      "risk": "medium"
+    }
+  },
+  "approvalAboveRisk": "medium"
+}

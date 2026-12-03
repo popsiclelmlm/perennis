@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "key": "a1a722958a9f6c8c013648d799816d58d9d50c633ad32d1e7d1ac1dbb0ce8f32",
+  "attempts": [
+    {
+      "kind": "response",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "body": "data: {\"id\":\"chatcmpl-fake-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_0_0\",\"type\":\"function\",\"function\":{\"name\":\"notes.write\",\"arguments\":\"{\\\"path\\\":\\\"notes/quill-advisory-17.md\\\",\\\"content\\\":\\\"---\\\\nid: quill-advisory-17\\\\ntitle: Quill HTTP server advisory 2026-17: header parsing flaw\\\\n---\\\\n\\\\n- Quill versions 3.0 through 3.4 accept duplicate Content-Length headers and may forward ambiguous requests. [^1]\\\\n- The maintainers rate the flaw as high severity for deployments behind a caching proxy. [^2]\\\\n- A fixed release is being prepared. [^3]\\\\n- Quill 3.4.1 was released on December 1 and rejects requests with conflicting Content-Length headers. [^4]\\\\n\\\\n[^1]: snap:1869d1c7d638c698 \\\\\\\"Quill versions 3.0 through 3.4 accept duplicate Content-Length headers and may forward ambiguous requests.\\\\\\\"\\\\n[^2]: snap:1869d1c7d638c698 \\\\\\\"The maintainers rate the flaw as high severity for deployments behind a caching proxy.\\\\\\\"\\\\n[^3]: snap:c5425308a0c4b8f0 \\\\\\\"A fixed release is being prepared.\\\\\\\"\\\\n[^4]: snap:c5425308a0c4b8f0 \\\\\\\"Quill 3.4.1 was released on December 1 and rejects requests with conflicting Content-Length headers.\\\\\\\"\\\\n\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-fake-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":830,\"completion_tokens\":256,\"total_tokens\":1086}}\n\ndata: [DONE]\n\n"
+    }
+  ]
+}

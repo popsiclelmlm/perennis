@@ -1,0 +1,4 @@
+rust published a design proposal (item 71).
+In version 8.10, the garbage collector no longer retries empty manifests on big-endian hosts.
+Separately, the replication layer eagerly compacts zero-length frames on read-only volumes.
+Operators should rotate the affected keys and review rust_option_71 before upgrading.

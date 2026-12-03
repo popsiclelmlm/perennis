@@ -1,0 +1,4 @@
+node published a release notes (item 63).
+In version 6.10, the replication layer deadlocks on expired leases under heavy load.
+Separately, the tracing hooks throttles sparse files behind a proxy.
+Operators should rebuild the indexes and review node_option_63 before upgrading.

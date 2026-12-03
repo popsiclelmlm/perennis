@@ -1,0 +1,13 @@
+{
+  "capabilities": {
+    "notes": "allow",
+    "read_source_snapshot": "allow",
+    "read_runtime_status": "deny"
+  },
+  "workspace": "./.perennis/workspace",
+  "feeds": [
+    { "id": "rust-blog", "url": "https://blog.rust-lang.org/feed.xml", "pollMinutes": 60 },
+    { "id": "node-releases", "url": "https://github.com/nodejs/node/releases.atom", "pollMinutes": 60 }
+  ],
+  "decisionPolicy": "perennis"
+}

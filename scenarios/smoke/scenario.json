@@ -1,0 +1,8 @@
+{
+  "id": "smoke",
+  "start": "2026-12-01T00:00:00.000Z",
+  "durationHours": 24,
+  "seed": "smoke",
+  "dailyBudget": 60,
+  "simulatedLatencyMs": 20000
+}

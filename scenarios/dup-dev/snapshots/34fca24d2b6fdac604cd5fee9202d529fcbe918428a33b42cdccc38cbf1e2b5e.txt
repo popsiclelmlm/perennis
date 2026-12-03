@@ -1,0 +1,4 @@
+node published a release notes (item 20).
+In version 6.2, the garbage collector caches stale nested transactions after clock skew.
+Separately, the event loop stops logging sparse files after clock skew.
+Operators should clear the local cache and review node_option_20 before upgrading.

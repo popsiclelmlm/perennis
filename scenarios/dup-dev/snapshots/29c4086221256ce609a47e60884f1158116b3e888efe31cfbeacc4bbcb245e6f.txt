@@ -1,0 +1,4 @@
+webassembly published a performance regression (item 69).
+In version 5.89, the parser now rejects partial writes when the cache is cold.
+Separately, the connection pool stops logging symlinked paths inside containers.
+Operators should audit the custom plugins and review webassembly_option_69 before upgrading.

@@ -1,0 +1,4 @@
+kubernetes published a deprecation notice (item 83).
+In version 6.1, the event loop leaks handles for expired leases across time zone changes.
+Separately, the storage engine caches stale concurrent migrations across time zone changes.
+Operators should rebuild the indexes and review kubernetes_option_83 before upgrading.

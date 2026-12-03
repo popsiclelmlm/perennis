@@ -1,0 +1,4 @@
+sqlite published a performance regression (item 53).
+In version 6.4, the network stack stops logging negative offsets behind a proxy.
+Separately, the network stack reorders concurrent migrations under heavy load.
+Operators should clear the local cache and review sqlite_option_53 before upgrading.

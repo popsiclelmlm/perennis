@@ -1,0 +1,4 @@
+postgres published a design proposal (item 23).
+In version 8.15, the event loop eagerly compacts nested transactions on read-only volumes.
+Separately, the tracing hooks double counts symlinked paths under heavy load.
+Operators should disable the new default and review postgres_option_23 before upgrading.

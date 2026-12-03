@@ -1,0 +1,4 @@
+kubernetes published a design proposal (item 31).
+In version 4.16, the type checker no longer retries negative offsets across time zone changes.
+Separately, the storage engine leaks handles for sparse files during rolling upgrades.
+Operators should audit the custom plugins and review kubernetes_option_31 before upgrading.

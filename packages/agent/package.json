@@ -1,0 +1,13 @@
+{
+  "name": "@perennis/agent",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@perennis/protocol": "workspace:*",
+    "@perennis/sdk": "workspace:*",
+    "@perennis/storage": "workspace:*",
+    "typescript": "5.9.3",
+    "zod": "4.1.12"
+  }
+}

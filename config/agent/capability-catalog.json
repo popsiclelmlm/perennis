@@ -1,0 +1,7 @@
+[
+  { "need": "Receive payments", "tool": "payment.receive", "route": "operator" },
+  { "need": "Send messages", "tool": "message.send", "route": "tool" },
+  { "need": "Execute code", "tool": "shell.exec", "route": "tool" },
+  { "need": "Browse the web", "tool": "web.fetch", "route": "tool" },
+  { "need": "Read and write spreadsheets", "tool": "spreadsheet.edit", "route": "tool" }
+]

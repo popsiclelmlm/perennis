@@ -1,0 +1,10 @@
+{
+  "name": "acme-widgets",
+  "version": "0.3.1",
+  "private": true,
+  "main": "src/server.js",
+  "dependencies": {
+    "express": "4.21.2",
+    "left-pad": "*"
+  }
+}

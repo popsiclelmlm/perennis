@@ -1,0 +1,4 @@
+linux published a release notes (item 66).
+In version 2.8, the network stack deadlocks on zero-length frames on read-only volumes.
+Separately, the storage engine caches stale negative offsets under heavy load.
+Operators should rotate the affected keys and review linux_option_66 before upgrading.

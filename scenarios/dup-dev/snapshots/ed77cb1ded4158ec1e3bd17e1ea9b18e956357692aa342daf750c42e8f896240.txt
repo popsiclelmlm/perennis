@@ -1,0 +1,4 @@
+kubernetes published a security advisory (item 15).
+In version 2.0, the package resolver double counts empty manifests after clock skew.
+Separately, the certificate store double counts unicode identifiers under heavy load.
+Operators should rotate the affected keys and review kubernetes_option_15 before upgrading.

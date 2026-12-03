@@ -1,0 +1,4 @@
+node published a deprecation notice (item 30).
+In version 2.4, the certificate store stops logging negative offsets with strict mode enabled.
+Separately, the memory allocator leaks handles for nested transactions under heavy load.
+Operators should enable the compatibility shim and review node_option_30 before upgrading.

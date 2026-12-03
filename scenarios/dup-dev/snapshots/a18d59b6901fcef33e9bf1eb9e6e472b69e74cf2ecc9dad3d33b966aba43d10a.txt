@@ -1,0 +1,4 @@
+linux published a deprecation notice (item 44).
+In version 7.3, the package resolver eagerly compacts zero-length frames after clock skew.
+Separately, the build cache leaks handles for zero-length frames across time zone changes.
+Operators should rebuild the indexes and review linux_option_44 before upgrading.

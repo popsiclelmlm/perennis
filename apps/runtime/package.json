@@ -1,0 +1,12 @@
+{
+  "name": "@perennis/runtime",
+  "private": true,
+  "type": "module",
+  "exports": "./src/runtime.ts",
+  "dependencies": {
+    "@perennis/kernel": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/security": "workspace:*",
+    "@perennis/storage": "workspace:*"
+  }
+}

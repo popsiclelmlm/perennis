@@ -1,0 +1,4 @@
+kubernetes published a performance regression (item 89).
+In version 5.6, the garbage collector now rejects sparse files when the cache is cold.
+Separately, the event loop deadlocks on concurrent migrations with strict mode enabled.
+Operators should patch the client libraries and review kubernetes_option_89 before upgrading.

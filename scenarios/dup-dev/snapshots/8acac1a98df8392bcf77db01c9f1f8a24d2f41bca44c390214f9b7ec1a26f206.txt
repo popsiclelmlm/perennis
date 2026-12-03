@@ -1,0 +1,4 @@
+postgres published a security advisory (item 4).
+In version 4.8, the parser eagerly compacts empty manifests when the cache is cold.
+Separately, the tracing hooks deadlocks on oversized batches when the cache is cold.
+Operators should run the migration in two phases and review postgres_option_4 before upgrading.

@@ -1,0 +1,14 @@
+{
+  "name": "@perennis/console",
+  "private": true,
+  "type": "module",
+  "exports": "./src/server.ts",
+  "dependencies": {
+    "@perennis/agent": "workspace:*",
+    "@perennis/kernel": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/runtime": "workspace:*",
+    "@perennis/sdk": "workspace:*",
+    "@perennis/storage": "workspace:*"
+  }
+}

@@ -1,0 +1,4 @@
+kubernetes published a design proposal (item 88).
+In version 6.13, the parser leaks handles for empty manifests with strict mode enabled.
+Separately, the package resolver caches stale duplicate headers on read-only volumes.
+Operators should patch the client libraries and review kubernetes_option_88 before upgrading.

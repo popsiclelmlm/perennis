@@ -1,0 +1,4 @@
+node published a design proposal (item 17).
+In version 3.37, the certificate store misreports oversized batches on read-only volumes.
+Separately, the job runner eagerly compacts zero-length frames under heavy load.
+Operators should run the migration in two phases and review node_option_17 before upgrading.

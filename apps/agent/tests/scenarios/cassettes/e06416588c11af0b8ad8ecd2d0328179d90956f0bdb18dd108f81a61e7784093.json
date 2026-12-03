@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "key": "e06416588c11af0b8ad8ecd2d0328179d90956f0bdb18dd108f81a61e7784093",
+  "request": {
+    "method": "GET",
+    "path": "/scenarios/ledger",
+    "body": null
+  },
+  "status": 200,
+  "contentType": "application/json",
+  "body": "{\"plan\":{\"text\":\"{\\\"strategyId\\\":\\\"ledger\\\",\\\"rationale\\\":\\\"Check recorded progress.\\\",\\\"steps\\\":[{\\\"tool\\\":\\\"ledger.read\\\",\\\"purpose\\\":\\\"Read the ledger.\\\"}],\\\"prediction\\\":{\\\"outcome\\\":\\\"A readable ledger\\\",\\\"successCriteria\\\":\\\"ledger.read completed\\\",\\\"confidence\\\":1,\\\"expectedProgressUsd\\\":\\\"0\\\"}}\"},\"action\":{\"toolCalls\":[{\"name\":\"ledger.read\",\"args\":{}}]},\"reflection\":{\"text\":\"{\\\"succeeded\\\":true,\\\"predictionError\\\":\\\"\\\",\\\"lesson\\\":\\\"Use the confirmed ledger.\\\",\\\"strategyUpdate\\\":\\\"continue\\\",\\\"capabilityGaps\\\":[]}\"}}"
+}

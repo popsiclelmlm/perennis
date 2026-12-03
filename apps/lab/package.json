@@ -1,0 +1,13 @@
+{
+  "name": "@perennis/lab",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@perennis/kernel": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/providers": "workspace:*",
+    "@perennis/runtime": "workspace:*",
+    "@perennis/storage": "workspace:*"
+  }
+}

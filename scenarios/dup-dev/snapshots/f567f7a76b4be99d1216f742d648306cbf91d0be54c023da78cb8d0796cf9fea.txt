@@ -1,0 +1,4 @@
+rust published a deprecation notice (item 43).
+In version 9.9, the event loop double counts partial writes under heavy load.
+Separately, the certificate store reorders expired leases after a failover.
+Operators should raise the timeout budget and review rust_option_43 before upgrading.

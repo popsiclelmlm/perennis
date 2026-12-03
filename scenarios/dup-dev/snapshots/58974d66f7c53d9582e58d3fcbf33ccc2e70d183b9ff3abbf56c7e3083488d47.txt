@@ -1,0 +1,4 @@
+rust published a release notes (item 6).
+In version 8.14, the job runner throttles legacy flags with tracing disabled.
+Separately, the connection pool stops logging nested transactions during rolling upgrades.
+Operators should audit the custom plugins and review rust_option_6 before upgrading.

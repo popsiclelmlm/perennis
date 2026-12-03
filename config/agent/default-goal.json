@@ -1,0 +1,5 @@
+{
+  "statement": "Earn 100 USD of net income, confirmed by the operator.",
+  "metric": { "type": "balance", "account": "agent-income", "kind": "usd", "net": true },
+  "target": "100"
+}

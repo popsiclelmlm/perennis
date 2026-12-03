@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "budget": {
+    "daily": { "units": 200, "modelCalls": 50 },
+    "perRun": { "units": 20, "modelCalls": 5 }
+  },
+  "tools": {
+    "facts.lookup": { "allow": true, "maxPerHour": 60 }
+  },
+  "maxRisk": "read"
+}

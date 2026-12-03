@@ -1,0 +1,204 @@
+{
+  "id": "g2-real",
+  "inputs": [
+    {
+      "file": "cisa/0.xml",
+      "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+      "sha256": "ac2a94609b2aedb53da13310e32fab86a8a47c5b841571e43297e7065bd24e3e"
+    },
+    {
+      "file": "debian-dsa/0.xml",
+      "url": "https://www.debian.org/security/dsa-long",
+      "sha256": "af2fc69d73a1aa9e34b5a55127d1900300db8922281b6d5ac00066f390a3b7a5"
+    },
+    {
+      "file": "debian-dsa/1.xml",
+      "url": "https://web.archive.org/web/20261124191208id_/https://www.debian.org/security/dsa-long",
+      "sha256": "caee81508fc5f9b28794f97f978ac2b12690307434e62a71145163afd1d6147b"
+    },
+    {
+      "file": "chrome-releases/0.xml",
+      "url": "https://chromereleases.googleblog.com/feeds/posts/default?max-results=60",
+      "sha256": "dc30e4dbf5d78c6f1fff3b5cad6682f0a28490fddfdc49fc3809eef7bacf39e6"
+    },
+    {
+      "file": "jenkins-sec/0.xml",
+      "url": "https://www.jenkins.io/security/advisories/rss.xml",
+      "sha256": "95c58aba18bdbff24911354f23cc8a2b400f6ce6c747ee259fc1cc99b9ce8bd3"
+    },
+    {
+      "file": "nginx/0.xml",
+      "url": "https://nginx.org/index.rss",
+      "sha256": "c3b5edbc9021d4873582ae119b1b899aeebd467acbe5d0b8485ecbf29a8d1b8a"
+    },
+    {
+      "file": "ruby-lang/0.xml",
+      "url": "https://www.ruby-lang.org/en/feeds/news.rss",
+      "sha256": "63f23049766de50e6db4a9141c99852be1a17bf1e62ed8064681efe46b8b6f7b"
+    },
+    {
+      "file": "php-news/0.xml",
+      "url": "https://www.php.net/feed.atom",
+      "sha256": "2ff41c144330fe7fbb741eae1a9a6e159705ee82dfdc6e56574420be0a7d6b20"
+    },
+    {
+      "file": "kernel/0.xml",
+      "url": "https://www.kernel.org/feeds/kdist.xml",
+      "sha256": "b10f0a6091e10059bc1e3f2b2267687bd6552b8e6d3b72805dc8fa1199ee70ac"
+    },
+    {
+      "file": "k8s-releases/0.xml",
+      "url": "https://github.com/kubernetes/kubernetes/releases.atom",
+      "sha256": "4fc3c05cfe6a8ff12b96c1488b950bbaa6f7e7649fc208cf10ab511bf941db17"
+    },
+    {
+      "file": "node-releases/0.xml",
+      "url": "https://github.com/nodejs/node/releases.atom",
+      "sha256": "dad78bc5441030be65a59673f515d54990058c6c928146f76ba12ded9aa171a9"
+    },
+    {
+      "file": "pnpm-releases/0.xml",
+      "url": "https://github.com/pnpm/pnpm/releases.atom",
+      "sha256": "303ce6e33f812e4e83b364c8e2ae21f8c15cb9c7152dc0c1b3ee3ebc75c91bca"
+    },
+    {
+      "file": "curl-releases/0.xml",
+      "url": "https://github.com/curl/curl/releases.atom",
+      "sha256": "b0b007505f478068883b71aaf69805194a010b4ff3f2a54eab24e7c24718bb60"
+    },
+    {
+      "file": "docker-compose/0.xml",
+      "url": "https://github.com/docker/compose/releases.atom",
+      "sha256": "cd67552ced8bd66617ea544897ba5058a6780b58172c7e9eeb8c558f7d92cdc0"
+    },
+    {
+      "file": "openjdk/0.xml",
+      "url": "https://github.com/openjdk/jdk/tags.atom",
+      "sha256": "d3c42b5a64474b5e17f038d084add1f7eab585707d8259cc9979a25c36814458"
+    },
+    {
+      "file": "vite-releases/0.xml",
+      "url": "https://github.com/vitejs/vite/releases.atom",
+      "sha256": "5f7cf426102a08cc357a388e6eda4fe3ef210c77daa8c4da37c2be582af8988b"
+    },
+    {
+      "file": "bun-releases/0.xml",
+      "url": "https://github.com/oven-sh/bun/releases.atom",
+      "sha256": "64f36863d3e3e84ed510132d4601dffc487c99ce4fd56bf15f4455b01c3c43e7"
+    },
+    {
+      "file": "gitlab-releases/0.xml",
+      "url": "https://about.gitlab.com/releases.xml",
+      "sha256": "f734e03974b16492adc49b7cfcc1993513a0ce48f455b65bebe791adc418ad53"
+    },
+    {
+      "file": "gh-changelog/0.xml",
+      "url": "https://github.blog/changelog/feed/",
+      "sha256": "bc3e66ce0037349329a053d3c1d38706abea5b1fb06d39d5fc05957243322afa"
+    },
+    {
+      "file": "gh-changelog/1.xml",
+      "url": "https://github.blog/changelog/feed/?paged=2",
+      "sha256": "4ebd9b167d7c724a9b8e70de3ecdacf4059e940c9591722153ca705ccd62a150"
+    },
+    {
+      "file": "gh-changelog/2.xml",
+      "url": "https://github.blog/changelog/feed/?paged=3",
+      "sha256": "043df60e05ae798ba29b9c99aad4df8672a424d0132a0cd1bf18cfb254ddad59"
+    },
+    {
+      "file": "gh-changelog/3.xml",
+      "url": "https://github.blog/changelog/feed/?paged=4",
+      "sha256": "96541991eb1a508a7812dbfc7cab4c95d198258a0fec63c1da8cb44e4cba761a"
+    },
+    {
+      "file": "k8s-blog/0.xml",
+      "url": "https://kubernetes.io/feed.xml",
+      "sha256": "af28eb5542780ada70bafb3bb3032ba8fa9833b25094734b4b5022326756b34f"
+    },
+    {
+      "file": "node-blog/0.xml",
+      "url": "https://nodejs.org/en/feed/blog.xml",
+      "sha256": "1921716deeb920e5d7cd8bd92218bcfd3d81dbaafefb2dc4b23d955e023c280d"
+    },
+    {
+      "file": "rust-blog/0.xml",
+      "url": "https://blog.rust-lang.org/feed.xml",
+      "sha256": "97097484c5ba4f9f24bb085332c22437eb95635ded4ce6874aa62bb8c773bc00"
+    },
+    {
+      "file": "rust-inside/0.xml",
+      "url": "https://blog.rust-lang.org/inside-rust/feed.xml",
+      "sha256": "cb2d9a21f781e939f6fd30eb1672304b4df754c4c4c97661de6b9b1b244a573c"
+    },
+    {
+      "file": "gh-blog/0.xml",
+      "url": "https://github.blog/feed/",
+      "sha256": "839411977e4aa5bd785d7d8b847e24f6703757f0bd230fe1c3ff81b9aa5427c2"
+    },
+    {
+      "file": "docker-blog/0.xml",
+      "url": "https://www.docker.com/blog/feed/",
+      "sha256": "07f134a06c766efb5d169b6ebf001a32086ca3eb463340dc73ca9c277f082688"
+    },
+    {
+      "file": "grafana-blog/0.xml",
+      "url": "https://grafana.com/blog/index.xml",
+      "sha256": "50b6919178d9a474db1fe4ae5681a3c13f0549f01690f538d4d0dde9c9975f54"
+    },
+    {
+      "file": "cloudflare-blog/0.xml",
+      "url": "https://blog.cloudflare.com/rss/",
+      "sha256": "f8ac4a16665946c3d89062a260bd835549ed86e51a382499a69e9ee00731fa29"
+    },
+    {
+      "file": "hashicorp/0.xml",
+      "url": "https://www.hashicorp.com/blog/feed.xml",
+      "sha256": "b23ccb781e2deeeaab40dc1750281d19f6361811cf1a5e1e62dbe587a7d9adb5"
+    },
+    {
+      "file": "gitlab-blog/0.xml",
+      "url": "https://about.gitlab.com/atom.xml",
+      "sha256": "c980ad7e1cbe590422bc55fb65566b07607cd424e4047a771b97d1a26b7bbf59"
+    },
+    {
+      "file": "postgres/0.xml",
+      "url": "https://www.postgresql.org/news.rss",
+      "sha256": "9f31954361aaaca9456b978826006bcce27eb1914420a12406f580ca1269be29"
+    },
+    {
+      "file": "django/0.xml",
+      "url": "https://www.djangoproject.com/rss/weblog/",
+      "sha256": "66a5d98bce40dae93f7ca53d32ff2190b9ee72932dca86a23cbe63d5141b9444"
+    },
+    {
+      "file": "rails/0.xml",
+      "url": "https://rubyonrails.org/feed.xml",
+      "sha256": "6717957d32582702c98b89fd11cd4b8cb41609f3b90332726b979b0ada006bf3"
+    },
+    {
+      "file": "openssf/0.xml",
+      "url": "https://openssf.org/feed/",
+      "sha256": "e586cb1c4790ca14fe578318a023441e2138fde1aad5324f99e4e8dca36a3816"
+    },
+    {
+      "file": "pypi-blog/0.xml",
+      "url": "https://blog.pypi.org/feed_rss_created.xml",
+      "sha256": "249382a70933cc5ed5dd909c7e9d337d5b86f184c7b8880dc9f9c95a969ae5df"
+    },
+    {
+      "file": "snyk/0.xml",
+      "url": "https://snyk.io/blog/feed/",
+      "sha256": "c42dbdc84bb52465e28f9b0c2bdad733a93c51554efad57f78edee7211badb6c"
+    },
+    {
+      "file": "tailscale/0.xml",
+      "url": "https://tailscale.com/blog/index.xml",
+      "sha256": "43acf353c4a0c1a65fbadb96efb91d0c4201fd3a9247992f5ce7c7a71da15566"
+    }
+  ],
+  "stream": {
+    "sha256": "f4b1412d9e5b3350405f06adcd3052a682e1afd46b2e581cfbbea930b00b22fa",
+    "items": 237
+  }
+}

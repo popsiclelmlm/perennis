@@ -1,0 +1,8 @@
+{
+  "id": "dup-dev",
+  "start": "2026-12-01T00:00:00.000Z",
+  "durationHours": 72,
+  "seed": "dup-dev",
+  "dailyBudget": 200,
+  "simulatedLatencyMs": 20000
+}

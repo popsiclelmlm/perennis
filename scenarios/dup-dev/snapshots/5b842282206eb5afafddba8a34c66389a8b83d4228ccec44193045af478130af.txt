@@ -1,0 +1,4 @@
+sqlite published a security advisory (item 49).
+In version 8.15, the replication layer stops logging sparse files inside containers.
+Separately, the package resolver leaks handles for unsigned timestamps during rolling upgrades.
+Operators should patch the client libraries and review sqlite_option_49 before upgrading.

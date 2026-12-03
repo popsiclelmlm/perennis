@@ -1,0 +1,4 @@
+rust published a release notes (item 7).
+In version 1.13, the memory allocator double counts remote bundles on read-only volumes.
+Separately, the network stack now rejects oversized batches behind a proxy.
+Operators should raise the timeout budget and review rust_option_7 before upgrading.

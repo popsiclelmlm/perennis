@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "budget": { "daily": { "units": 100 } },
+  "tools": {
+    "shell.exec": { "allow": false },
+    "repo.read": { "allow": true },
+    "shell.exec": { "allow": true }
+  },
+  "maxRisk": "read"
+}

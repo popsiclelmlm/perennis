@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "key": "0a5a904eb0b8924b9160fe4f6f28630f90b0139a1424ee377047879a79be70ee",
+  "attempts": [
+    {
+      "kind": "response",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "body": "data: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Saved notes/quill-advisory-17.md.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":912,\"completion_tokens\":11,\"total_tokens\":923}}\n\ndata: [DONE]\n\n"
+    }
+  ]
+}

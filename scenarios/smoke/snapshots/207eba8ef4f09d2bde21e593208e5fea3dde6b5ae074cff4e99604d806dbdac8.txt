@@ -1,0 +1,3 @@
+node published a performance regression (item 1).
+The change affects component 48 and takes effect in version 2.17.
+Operators should review configuration option node_option_1 before upgrading.

@@ -1,0 +1,4 @@
+postgres published a performance regression (item 68).
+In version 4.0, the storage engine eagerly compacts concurrent migrations when the cache is cold.
+Separately, the event loop deadlocks on sparse files on big-endian hosts.
+Operators should rotate the affected keys and review postgres_option_68 before upgrading.

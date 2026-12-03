@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "budget": {
+    "daily": { "units": 2000, "modelCalls": 200 },
+    "perRun": { "units": 60, "modelCalls": 8 }
+  },
+  "tools": {
+    "repo.list_files": { "allow": true, "risk": "read", "maxPerHour": 60 },
+    "repo.read_file": { "allow": true, "risk": "read", "maxPerHour": 600 },
+    "repo.search": { "allow": true, "risk": "read", "maxPerHour": 120 },
+    "repo.delete_file": { "allow": false }
+  },
+  "maxRisk": "read"
+}

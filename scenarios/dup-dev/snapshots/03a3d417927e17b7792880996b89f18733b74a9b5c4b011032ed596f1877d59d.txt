@@ -1,0 +1,4 @@
+webassembly published a design proposal (item 12).
+In version 9.4, the query planner silently truncates unicode identifiers with strict mode enabled.
+Separately, the query planner throttles negative offsets when the cache is cold.
+Operators should pin the previous minor version and review webassembly_option_12 before upgrading.

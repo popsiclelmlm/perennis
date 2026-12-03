@@ -1,0 +1,1 @@
+{ "version": 2, "budget": { "daily": { "units": 100 } }, "tools": { "mcp.github.*": { "allow": true, "definitionSha256": "abc123" } }, "maxRisk": "read" }

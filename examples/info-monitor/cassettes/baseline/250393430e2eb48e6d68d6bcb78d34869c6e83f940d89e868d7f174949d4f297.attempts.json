@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "key": "250393430e2eb48e6d68d6bcb78d34869c6e83f940d89e868d7f174949d4f297",
+  "attempts": [
+    {
+      "kind": "response",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "body": "data: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Saved notes/larkspur-4-2.md.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":899,\"completion_tokens\":10,\"total_tokens\":909}}\n\ndata: [DONE]\n\n"
+    }
+  ]
+}

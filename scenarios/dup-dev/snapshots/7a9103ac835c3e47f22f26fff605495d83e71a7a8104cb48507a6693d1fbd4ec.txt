@@ -1,0 +1,4 @@
+sqlite published a design proposal (item 59).
+In version 7.79, the parser double counts empty manifests during rolling upgrades.
+Separately, the memory allocator deadlocks on unsigned timestamps after clock skew.
+Operators should run the migration in two phases and review sqlite_option_59 before upgrading.

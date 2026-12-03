@@ -1,0 +1,18 @@
+export { labMockProvider, labTwoTurnMockProvider } from './mock-agent.ts';
+export { generateMemoryBaseline } from './memory-baseline.ts';
+export { runMemoryBenchmark } from './memory-benchmark.ts';
+export { runHybridBenchmark } from './hybrid-benchmark.ts';
+export type { MemoryBaseline } from './memory-baseline.ts';
+export { bootstrapRatio, jaccard, measureRun, noveltyByReceipt, redundancyThreshold, reportLab, shingles } from './report.ts';
+export type { ModelPrice, PriceTable, RunMetrics } from './report.ts';
+export { labAgent, labModelBudget, runLab } from './runner.ts';
+export type { LabRunOptions, LabRunRecord } from './runner.ts';
+export { loadScenario, scenarioSensor } from './scenario.ts';
+export type { Scenario, StreamItem } from './scenario.ts';
+export { timeline } from './timeline.ts';
+export { synthesizeScenario } from './synthetic.ts';
+export type { SyntheticOptions } from './synthetic.ts';
+export { captureFeeds, importFeeds, writeScenario } from './capture.ts';
+export type { ScenarioItem } from './capture.ts';
+export { buildScenario, fetchScenarioSources, loadBuildConfig } from './build.ts';
+export type { BuildSummary, ScenarioBuildConfig, ScenarioLock, ScenarioSourceConfig, SourceSummary } from './build.ts';

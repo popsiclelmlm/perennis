@@ -1,0 +1,4 @@
+kubernetes published a security advisory (item 24).
+In version 9.18, the garbage collector misreports negative offsets on big-endian hosts.
+Separately, the connection pool caches stale concurrent migrations after a failover.
+Operators should audit the custom plugins and review kubernetes_option_24 before upgrading.

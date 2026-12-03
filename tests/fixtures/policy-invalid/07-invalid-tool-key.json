@@ -1,0 +1,1 @@
+{ "version": 2, "budget": { "daily": { "units": 100 } }, "tools": { "Shell Exec": { "allow": true } }, "maxRisk": "read" }

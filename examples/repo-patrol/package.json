@@ -1,0 +1,11 @@
+{
+  "name": "@perennis/example-repo-patrol",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@perennis/mcp": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/providers": "workspace:*",
+    "@perennis/sdk": "workspace:*"
+  }
+}

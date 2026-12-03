@@ -1,0 +1,4 @@
+webassembly published a deprecation notice (item 3).
+In version 9.11, the event loop throttles expired leases behind a proxy.
+Separately, the package resolver no longer retries partial writes with tracing disabled.
+Operators should patch the client libraries and review webassembly_option_3 before upgrading.

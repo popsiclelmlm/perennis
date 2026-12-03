@@ -1,0 +1,4 @@
+node published a release notes (item 35).
+In version 8.55, the event loop silently truncates duplicate headers after a failover.
+Separately, the scheduler throttles unicode identifiers on read-only volumes.
+Operators should clear the local cache and review node_option_35 before upgrading.

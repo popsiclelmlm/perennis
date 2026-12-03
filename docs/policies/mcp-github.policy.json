@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "budget": {
+    "daily": { "units": 1000, "modelCalls": 200 },
+    "perRun": { "units": 50, "modelCalls": 20 }
+  },
+  "tools": {
+    "mcp.github.*": { "allow": true, "risk": "read", "maxPerHour": 200 },
+    "mcp.github.create_issue": {
+      "allow": true,
+      "risk": "low",
+      "maxPerHour": 5,
+      "reserve": { "units": 5 },
+      "definitionSha256": "5d41402abc4b2a76b9719d911017c5925d41402abc4b2a76b9719d911017c592"
+    },
+    "mcp.github.merge_pull_request": { "allow": false },
+    "notes.write": { "allow": true, "risk": "low", "maxPerHour": 30 }
+  },
+  "maxRisk": "low"
+}

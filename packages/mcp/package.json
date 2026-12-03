@@ -1,0 +1,14 @@
+{
+  "name": "@perennis/mcp",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server": "2.4.0"
+  }
+}

@@ -1,0 +1,4 @@
+node published a release notes (item 45).
+In version 9.65, the garbage collector caches stale nested transactions after clock skew.
+Separately, the event loop stops logging sparse files after clock skew.
+Operators should clear the local cache and review node_option_45 before upgrading.

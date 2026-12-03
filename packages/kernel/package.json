@@ -1,0 +1,10 @@
+{
+  "name": "@perennis/kernel",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@perennis/protocol": "workspace:*",
+    "@perennis/storage": "workspace:*"
+  }
+}

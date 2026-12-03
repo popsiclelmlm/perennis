@@ -1,0 +1,4 @@
+sqlite published a design proposal (item 40).
+In version 1.13, the parser double counts empty manifests during rolling upgrades.
+Separately, the memory allocator deadlocks on unsigned timestamps after clock skew.
+Operators should run the migration in two phases and review sqlite_option_40 before upgrading.

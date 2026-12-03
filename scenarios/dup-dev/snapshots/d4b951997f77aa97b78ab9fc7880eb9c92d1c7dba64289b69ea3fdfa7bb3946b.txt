@@ -1,0 +1,4 @@
+kubernetes published a design proposal (item 65).
+In version 5.16, the parser no longer retries oversized batches on big-endian hosts.
+Separately, the parser now rejects sparse files on read-only volumes.
+Operators should rebuild the indexes and review kubernetes_option_65 before upgrading.

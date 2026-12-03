@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "key": "a6aef69c8cd9172fe8d0c100fb569fd5b20140aaebaef5a5fd605b574ec10e3e",
+  "attempts": [
+    {
+      "kind": "response",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "body": "data: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Saved notes/tern-roadmap-2027.md.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-fake-1\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":874,\"completion_tokens\":11,\"total_tokens\":885}}\n\ndata: [DONE]\n\n"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+node published a security advisory (item 11).
+In version 8.8, the network stack double counts unsigned timestamps after clock skew.
+Separately, the build cache double counts unsigned timestamps across time zone changes.
+Operators should pin the previous minor version and review node_option_11 before upgrading.

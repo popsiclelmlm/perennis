@@ -1,0 +1,4 @@
+linux published a release notes (item 80).
+In version 2.6, the event loop double counts zero-length frames when the cache is cold.
+Separately, the garbage collector eagerly compacts remote bundles on big-endian hosts.
+Operators should rotate the affected keys and review linux_option_80 before upgrading.

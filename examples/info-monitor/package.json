@@ -1,0 +1,14 @@
+{
+  "name": "@perennis/example-info-monitor",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@perennis/kernel": "workspace:*",
+    "@perennis/mcp": "workspace:*",
+    "@perennis/protocol": "workspace:*",
+    "@perennis/providers": "workspace:*",
+    "@perennis/runtime": "workspace:*",
+    "@perennis/sdk": "workspace:*"
+  }
+}

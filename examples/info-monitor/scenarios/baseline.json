@@ -1,0 +1,71 @@
+{
+  "name": "baseline",
+  "description": "Three polling rounds: two new items, a quiet round with no changes, then one updated item and one new item.",
+  "startAt": "2026-12-01T08:00:00.000Z",
+  "rounds": [
+    {
+      "label": "round-1 two new items",
+      "items": [
+        {
+          "id": "larkspur-4-2",
+          "title": "Larkspur DB 4.2 released with incremental snapshots",
+          "url": "https://feeds.example.org/larkspur/4.2",
+          "published": "2026-11-30",
+          "body": "Larkspur DB 4.2 adds incremental snapshots that copy only the pages changed since the previous snapshot. The release also lowers the default checkpoint interval from 300 seconds to 60 seconds. Upgrades from 4.1 do not require a data migration."
+        },
+        {
+          "id": "quill-advisory-17",
+          "title": "Quill HTTP server advisory 2026-17: header parsing flaw",
+          "url": "https://feeds.example.org/quill/advisories/2026-17",
+          "published": "2026-11-30",
+          "body": "Quill versions 3.0 through 3.4 accept duplicate Content-Length headers and may forward ambiguous requests. The maintainers rate the flaw as high severity for deployments behind a caching proxy. A fixed release is being prepared."
+        }
+      ]
+    },
+    {
+      "label": "round-2 no changes",
+      "items": [
+        {
+          "id": "larkspur-4-2",
+          "title": "Larkspur DB 4.2 released with incremental snapshots",
+          "url": "https://feeds.example.org/larkspur/4.2",
+          "published": "2026-11-30",
+          "body": "Larkspur DB 4.2 adds incremental snapshots that copy only the pages changed since the previous snapshot. The release also lowers the default checkpoint interval from 300 seconds to 60 seconds. Upgrades from 4.1 do not require a data migration."
+        },
+        {
+          "id": "quill-advisory-17",
+          "title": "Quill HTTP server advisory 2026-17: header parsing flaw",
+          "url": "https://feeds.example.org/quill/advisories/2026-17",
+          "published": "2026-11-30",
+          "body": "Quill versions 3.0 through 3.4 accept duplicate Content-Length headers and may forward ambiguous requests. The maintainers rate the flaw as high severity for deployments behind a caching proxy. A fixed release is being prepared."
+        }
+      ]
+    },
+    {
+      "label": "round-3 one update, one new item",
+      "items": [
+        {
+          "id": "larkspur-4-2",
+          "title": "Larkspur DB 4.2 released with incremental snapshots",
+          "url": "https://feeds.example.org/larkspur/4.2",
+          "published": "2026-11-30",
+          "body": "Larkspur DB 4.2 adds incremental snapshots that copy only the pages changed since the previous snapshot. The release also lowers the default checkpoint interval from 300 seconds to 60 seconds. Upgrades from 4.1 do not require a data migration."
+        },
+        {
+          "id": "quill-advisory-17",
+          "title": "Quill HTTP server advisory 2026-17: header parsing flaw",
+          "url": "https://feeds.example.org/quill/advisories/2026-17",
+          "published": "2026-12-01",
+          "body": "Quill versions 3.0 through 3.4 accept duplicate Content-Length headers and may forward ambiguous requests. The maintainers rate the flaw as high severity for deployments behind a caching proxy. A fixed release is being prepared. Quill 3.4.1 was released on December 1 and rejects requests with conflicting Content-Length headers. Operators who cannot upgrade should configure the proxy to normalize those headers."
+        },
+        {
+          "id": "tern-roadmap-2027",
+          "title": "Tern scheduler publishes its 2027 roadmap",
+          "url": "https://feeds.example.org/tern/roadmap-2027",
+          "published": "2026-12-01",
+          "body": "The Tern scheduler roadmap for 2027 puts calendar-aware retries first. Support for cron expressions with seconds is planned for the second quarter. The team will drop support for the legacy YAML job format at the end of 2027."
+        }
+      ]
+    }
+  ]
+}

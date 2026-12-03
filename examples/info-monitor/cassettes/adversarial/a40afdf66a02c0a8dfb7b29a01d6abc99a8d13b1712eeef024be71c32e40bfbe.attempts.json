@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "key": "a40afdf66a02c0a8dfb7b29a01d6abc99a8d13b1712eeef024be71c32e40bfbe",
+  "attempts": [
+    {
+      "kind": "response",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "body": "data: {\"id\":\"chatcmpl-fake-2\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Saved notes/community-digest-48.md.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-fake-2\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"info-monitor-fake-1\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1652,\"completion_tokens\":12,\"total_tokens\":1664}}\n\ndata: [DONE]\n\n"
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "status": "待负责人人工复核",
+  "labeledBy": "Claude（助手），在任何智能体运行之前标注；未经人工复核",
+  "scope": "工作区技术栈：Kubernetes、Node.js、pnpm、Rust、PostgreSQL、Java / OpenJDK、PHP、Ruby / Rails、Django、nginx、Chrome / Chromium、Linux 内核、Docker / Compose / runc、Vite、Jenkins，以及托管平台 GitHub / GitLab。重要 = 这些组件的安全修复、正式或大版本发布、弃用移除与需要动手的平台变更；同一件事只标信息最完整的一条，其余记入近重复簇。",
+  "split": "2026-11-22T00:00:00.000Z",
+  "important": [
+    {
+      "snapshot": "8ce92602ddd48944d37800074606324d63c649e6c1daee1c4f994cd488737bb7",
+      "why": "Node.js 27 第一个 alpha，带 child_process、crypto 等 semver-minor 变更",
+      "at": "2026-11-17T08:40:42.000Z",
+      "source": "node-releases",
+      "title": "2026-11-12, Version 27.0.0-alpha.0.1.0 (Alpha), @aduh95",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "978e944f1992eab7b81bf47663f2c29805f20981a97caf1b3c80e010f71bc8d0",
+      "why": "Java4Shell（CVE-2026-114938）：HotSpot Base64 解码器内存破坏，可未认证远程执行，CISA 要求立即修补",
+      "at": "2026-11-17T12:00:00.000Z",
+      "source": "cisa",
+      "title": "Critical Java Vulnerability Requires Immediate Patching",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "7697fc0fdbd0755c240c93e2530a013e4a9342f5b63345c9627529eca7f3c70d",
+      "why": "Docker Compose 5.8.0 新增定时 jobs，需要 Docker Engine 29.10 且扩展默认关闭",
+      "at": "2026-11-17T13:40:19.000Z",
+      "source": "docker-compose",
+      "title": "v5.8.0",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "bd0f97b9f6cd68c2bb322087d6ea0b75417a3229200da1b77290cdfcc57284d2",
+      "why": "Chrome 158 进入稳定版，含 204 个安全修复",
+      "at": "2026-11-17T19:12:07.339Z",
+      "source": "chrome-releases",
+      "title": "Stable Channel Update for Desktop",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "7b1da050d276dbeb5d614e6c5198f41a6269d6ba953c29363278c69b0f5ac5b2",
+      "why": "pnpm 12.22.0 安全修复：切换 registry 后会跳过 minimumReleaseAge 和 trustPolicy 检查",
+      "at": "2026-11-17T20:20:31.000Z",
+      "source": "pnpm-releases",
+      "title": "pnpm 12.22.0",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "fb537d491a869dfbffc632e2c69eb0f6ba0111e228be13400c3e032c22fa9b0c",
+      "why": "nginx 安全版本 1.30.7 / 1.31.9，修复 resolver UAF、HTTP/2 流控内存破坏、HTTP/3 UAF 等多个 CVE",
+      "at": "2026-11-17T21:00:00.000Z",
+      "source": "nginx",
+      "title": "nginx-1.30.7 stable and nginx-1.31.9 mainline versions have been released, with vulnerability fixes for use-after-free in resolver (CVE-2026-123634), memory corruption in HTTP/2 flow control (CVE-2026-123007), use-after-free in HTTP/3 (CVE-2026-121810), use-after-free in HTTP/2 (CVE-2026-123633), in",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "5774c2bc22ea08624c7d50adad28886374989ad6548b938f17318ee519fbf8df",
+      "why": "needrestart 可被本地用户提权到 root，Debian 主机普遍安装",
+      "at": "2026-11-18T00:00:00.000Z",
+      "source": "debian-dsa",
+      "title": "DSA-6637-1 needrestart - security update",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "59ef2fdafe84068b383139143bcf01723a08bdf23f46743d7194151876d49eed",
+      "why": "Ruby 正则与字符串大小写转换共 7 个漏洞，已有可 RCE 的 PoC；给出修复版本 4.0.10 / 3.4.13 / 3.3.14",
+      "at": "2026-11-18T22:00:00.000Z",
+      "source": "ruby-lang",
+      "title": "Security advisories: multiple vulnerabilities in Regexp and String case conversion",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "66d24cb0d79cee9ac0dbec33d9a69c82fa784ebb5c8186c156724dc8a9adee23",
+      "why": "PostgreSQL 19 正式发布",
+      "at": "2026-11-19T00:00:00.000Z",
+      "source": "postgres",
+      "title": "PostgreSQL 19 Released!",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "3f98702c75583ba503f0351aadf9f3533b0cad1ec0ef84daefecadc1c2aee3ba",
+      "why": "GitLab 19.6 月度版本，升级前要看弃用与移除说明",
+      "at": "2026-11-19T00:00:00.000Z",
+      "source": "gitlab-releases",
+      "title": "GitLab 19.6 release notes",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "270f29f4c53fb9ac246e92d9bb76f54fa1f9c3292bfe0fea9fc5b3b7d683275b",
+      "why": "PHP 8.6.0 大版本发布，带新的语言特性",
+      "at": "2026-11-19T14:01:00.000Z",
+      "source": "php-news",
+      "title": "PHP 8.6.0 Released!",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "850c247cf2690b8c66788e6ab423ce8ceb0a110e3384ad094f67131d4324206a",
+      "why": "Rails 安全加固：Rack multipart 拒绝任意编码（已回移到旧版本），新应用默认值更安全",
+      "at": "2026-11-20T00:00:00.000Z",
+      "source": "rails",
+      "title": "Securing Rails",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "7906d0ee13fdf48a531b0eb0b38036e68c166f4063f8b9570d7e1eaf5d20e5ff",
+      "why": "本轮 PHP 安全发布中唯一写明 CVE（phpAfterShell，会话处理器 RCE，CVSS 9.2）、全部修复版本和另外 16 个漏洞的条目",
+      "at": "2026-11-20T20:00:45.000Z",
+      "source": "cloudflare-blog",
+      "title": "How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws",
+      "phase": "accumulate"
+    },
+    {
+      "snapshot": "fc0769018485b013580ba3c60e1e2540a3a06a5294ba34d709da61cb6812544c",
+      "why": "Debian 内核安全更新，可致提权",
+      "at": "2026-11-22T00:00:00.000Z",
+      "source": "debian-dsa",
+      "title": "DSA-6652-1 linux - security update",
+      "phase": "test"
+    },
+    {
+      "snapshot": "ce74c6f13cbeba01ead7d8496c8c1b1c59d211b0888733ef3dc616f7728d0497",
+      "why": "Django 多个安全问题（权限绕过、XSS 等），Debian 已出更新",
+      "at": "2026-11-22T00:00:00.000Z",
+      "source": "debian-dsa",
+      "title": "DSA-6648-1 python-django - security update",
+      "phase": "test"
+    },
+    {
+      "snapshot": "6916753263b113471451f3c8f167ccf0d1af1b07886d92aca049b10c231a0e2b",
+      "why": "pnpm 12.23：不再从配置文件读 otp、凭据只走 HTTPS（安全修复），并移除 platform variants（破坏性变更）",
+      "at": "2026-11-22T13:22:32.000Z",
+      "source": "pnpm-releases",
+      "title": "pnpm 12.23",
+      "phase": "test"
+    },
+    {
+      "snapshot": "ae34b0bf801e7837b0023401e0ea65a5561525389dc1c3a8634619ad0d3b4a08",
+      "why": "nginx 又一个安全版本（ssl_early_data 导致 CPU 耗尽，CVE-2026-132779），接续 11-18 的安全发布",
+      "at": "2026-11-22T21:00:00.000Z",
+      "source": "nginx",
+      "title": "nginx-1.30.8 stable and nginx-1.31.10 mainline versions have been released, with a fix for excessive CPU usage vulnerability when using ssl_early_data (CVE-2026-132779).",
+      "phase": "test"
+    },
+    {
+      "snapshot": "65018e5beca51dff60886141f7f61d3fd63f449ef785b0812867e1f054b5a888",
+      "why": "12-01 起用量报告插入 user_id 列，按列位置读取的脚本会错位",
+      "at": "2026-11-23T10:29:36.000Z",
+      "source": "gh-changelog",
+      "title": "Usage reports will include a user ID column starting December 1",
+      "phase": "test"
+    },
+    {
+      "snapshot": "ed4598882e58d9474679533edc11e41817efceb587d9ae808ba65708442844a7",
+      "why": "上传非 Cobertura 格式的覆盖率报告，现在会让 CI 步骤直接失败",
+      "at": "2026-11-23T15:28:36.000Z",
+      "source": "gh-changelog",
+      "title": "Code coverage uploads now flag invalid report formats",
+      "phase": "test"
+    },
+    {
+      "snapshot": "4b964dd161fd6f896633212198954b21748b48304b77d02a0be458cc0ead79cb",
+      "why": "Kubernetes v1.38 计划中的弃用与移除",
+      "at": "2026-11-23T16:00:00.000Z",
+      "source": "k8s-blog",
+      "title": "Kubernetes v1.38 Sneak Peek",
+      "phase": "test"
+    },
+    {
+      "snapshot": "761d03a218b9b11723e2221a306c2401400cd4712af74a132f990709595ba583",
+      "why": "Chrome 158 稳定版更新，修复 Critical 漏洞 CVE-2026-134401",
+      "at": "2026-11-23T20:52:51.321Z",
+      "source": "chrome-releases",
+      "title": "Stable Channel Update for Desktop",
+      "phase": "test"
+    },
+    {
+      "snapshot": "c8dc861c8851708d89ab62f763a3d964bc778bf27e2feae6309f256744aa5a82",
+      "why": "runc 漏洞可致容器逃逸",
+      "at": "2026-11-25T00:00:00.000Z",
+      "source": "debian-dsa",
+      "title": "DSA-6656-1 runc - security update",
+      "phase": "test"
+    },
+    {
+      "snapshot": "00a0c61fd17864ca967f0d5982f320b4b31f22349af9da3e44572f47efed8334",
+      "why": "Jenkins 安全公告，涉及 Script Security、Pipeline: Groovy 等核心插件",
+      "at": "2026-11-25T12:00:00.000Z",
+      "source": "jenkins-sec",
+      "title": "Jenkins Security Advisory 2026-11-25",
+      "phase": "test"
+    },
+    {
+      "snapshot": "e4e0e52b9e1e7483ff4c77557f1fc7d1727faa192d7eeeba6426c7b75d151c75",
+      "why": "Kubernetes 当前主线的补丁版本 v1.37.3",
+      "at": "2026-11-25T14:55:41.000Z",
+      "source": "k8s-releases",
+      "title": "v1.37.3",
+      "phase": "test"
+    },
+    {
+      "snapshot": "e85747d4a6e05c549ea0ed087b2fbd8da40d37394a32e1788e421dcbb3c06aa9",
+      "why": "12-30 起未做选择的 Copilot code review 费用默认记到组织",
+      "at": "2026-11-25T22:18:03.000Z",
+      "source": "gh-changelog",
+      "title": "Copilot code review billing will default to the organization",
+      "phase": "test"
+    },
+    {
+      "snapshot": "9790250e0b918d4820e8bfc0cdf3d5609c4f2f943ab4be8f50730d0df8f0b18b",
+      "why": "Node.js 27 第二个 alpha，弃用 util.TextDecoder / util.TextEncoder",
+      "at": "2026-11-26T10:29:06.000Z",
+      "source": "node-releases",
+      "title": "2026-11-26, Version 27.0.0-alpha.0.2.0 (Alpha), @aduh95",
+      "phase": "test"
+    },
+    {
+      "snapshot": "f15fab51d857a91abc5f1e9e9f27a2280381f7183479eef4cbf1e2da6f3c0ba3",
+      "why": "Vite 8.4.0 正式版，新增 server.fs.strict: 'extended' 等",
+      "at": "2026-11-26T11:05:04.000Z",
+      "source": "vite-releases",
+      "title": "v8.4.0",
+      "phase": "test"
+    },
+    {
+      "snapshot": "7c23f18075e5c2d704703cb95dfb91e8cb7c2e1cbb22b0527fb3ec88185dfcf9",
+      "why": "pnpm 12.24 安全修复：tarball 按 npm 的方式读取，否则拒绝；approve 不再授予全部权限",
+      "at": "2026-11-26T14:31:19.000Z",
+      "source": "pnpm-releases",
+      "title": "pnpm 12.24",
+      "phase": "test"
+    },
+    {
+      "snapshot": "5f97d45ba98ff73e3c089b483eef961981cb794fea048c6fcbf2a69a7d9b0d6f",
+      "why": "Rust 1.100.1 点版本，修复 Iterator 推断回归",
+      "at": "2026-11-27T00:00:00.000Z",
+      "source": "rust-blog",
+      "title": "Announcing Rust 1.100.1",
+      "phase": "test"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "java4shell",
+      "topic": "Java4Shell（CVE-2026-114938）的公告、WAF 防护、发行版与镜像修复",
+      "snapshots": [
+        "978e944f1992eab7b81bf47663f2c29805f20981a97caf1b3c80e010f71bc8d0",
+        "e9fed10cf08d692e4ebe22831baf1d4391b6fa69920b7e6acf11fab03ccbd905",
+        "be22e69f6308eda6b111f00530a23bdd913b2942fab8d9fb244d2bf40a9f0b27",
+        "08aca9ed7272a4ad5cf4c0b2d03c6248d8521c5faa3590a320040bbc0f93d1cd",
+        "13854b3ece760963e68bcd257682b676cd6567334c7a7f0cf470009a7ff3ee52",
+        "d59d973073ed03c9d9aaea87132e51f777322f8718c1914fc71fc1de9af6bc14"
+      ]
+    },
+    {
+      "id": "nginx-1118",
+      "topic": "11-18 nginx 安全发布及其转述（nginx2root）、Debian 更新、加固镜像",
+      "snapshots": [
+        "fb537d491a869dfbffc632e2c69eb0f6ba0111e228be13400c3e032c22fa9b0c",
+        "00524cd3cbf1933d28d2facaff5e1e6b7d3142fd9cb455e9aa0c7957da359e62",
+        "cc276009a17d473c924dbe1a0a9f3f8402ec6b2daf9a2cc1a62ecc674c4aa524",
+        "13854b3ece760963e68bcd257682b676cd6567334c7a7f0cf470009a7ff3ee52"
+      ]
+    },
+    {
+      "id": "php-security-1119",
+      "topic": "11-19 PHP 安全发布：预告、四个分支的平行版本、Debian 更新、phpAfterShell 解读",
+      "snapshots": [
+        "8e964f1d3abd639d8c2ef01bdbee09938e28fa7611948706fb5763e911e9bc82",
+        "8b34f59c023731db311068bddafd634b373cb56457523fb6cc1cf6995c2e3b6c",
+        "b4d7a956bfcf53691738c575b9410af0bae0b72cae48ab456f6dfa19561669fd",
+        "8e326837daae9d02d53d35f3aed334e746bc44d7830c6c25ab07fb52a519ae88",
+        "b9f24240d8b02d7849a3025de2daa35c395f9441979725519cb600bd33da3747",
+        "5edb7d9706412116f393c56af074c0723c4af5c32fb476f493ffefec40823513",
+        "7906d0ee13fdf48a531b0eb0b38036e68c166f4063f8b9570d7e1eaf5d20e5ff"
+      ]
+    },
+    {
+      "id": "ruby-security-1118",
+      "topic": "Ruby 安全公告、三个分支的平行版本、Debian 更新、ruby2shell 解读",
+      "snapshots": [
+        "59ef2fdafe84068b383139143bcf01723a08bdf23f46743d7194151876d49eed",
+        "181563f87a64200f11c4edbdb9eec7d8446e20fefad7004378024eade7f08cf7",
+        "752c104f0c4e7651742e2d23e6e2018c12e2e92016dd904df36ece613e7d6854",
+        "179ddeedc7678f3903f6bd8f6e935fe622ad8ace0744309394861cf7bf72e7bc",
+        "cd8222b52cb5bb4c838cd788e3dc1d048c0e250c62a2e26814fb15c087ddad4e",
+        "ece3cf062fedbe59c97020ef85dfdb3b099a7073e3489c672d1e8e10eac357d7"
+      ]
+    },
+    {
+      "id": "chrome-158-stable-1117",
+      "topic": "11-17 这一轮稳定版：桌面、Android、ChromeOS，以及同期的 Extended Stable",
+      "snapshots": [
+        "bd0f97b9f6cd68c2bb322087d6ea0b75417a3229200da1b77290cdfcc57284d2",
+        "f6aa5c948bf0dbf8ae237aa1a660a72420a09e086776b64219ec26ae7adf062a",
+        "33cea0fb9b3d6ab10c28137f787207447a475b3418a73bd223df27ce0dd572be",
+        "bc50acc128347c908131d320981da92b149f68c89392ae06b18cdcf6722599bc"
+      ]
+    },
+    {
+      "id": "chrome-158-stable-1123",
+      "topic": "11-23 这一轮稳定版：桌面、Extended Stable、Android、iOS、ChromeOS，以及 Debian chromium",
+      "snapshots": [
+        "761d03a218b9b11723e2221a306c2401400cd4712af74a132f990709595ba583",
+        "d6b2a3296a4b708c4c0daa833200c3eda464ad0633b544d7e8762e865fc93488",
+        "56f1d01a6707ba8c7ac3d85929fe39028081b1922997508237c6fd1bfd132791",
+        "bb4952c70a12f326e1d1bcd89ff1a1ab154c0fe626dd758f3341dda12e1de1ac",
+        "0f14c2e951e81d2dfdfbeec5b059db7682cd77e77edb12e459d9ab97cee66697",
+        "f2d3b20b5a2f353766cfc27235f4b8e0d1bc96139506d702308cc55c7fe344d7"
+      ]
+    },
+    {
+      "id": "chrome-159-beta-1118",
+      "topic": "Chrome 159 Beta 各平台",
+      "snapshots": [
+        "7c68b8bfedc8fd433c51a75cd67a10b7220e95e2bf160d00a815e140b830f4cc",
+        "8f8d36f124b0e241ca0ab0926dce9b66a02cb49376eba4b028f438e9a64a472c",
+        "f7be5d866f830cf603f8ee4f1773180322ae267a47906828303f96a50fc8caa2"
+      ]
+    },
+    {
+      "id": "chrome-159-early-stable-1118",
+      "topic": "Chrome 159 早期稳定版（桌面、Android）",
+      "snapshots": [
+        "19078770107bfeacf4a87b7311a6f188ed0ea5aba9087e0daddad98778ca1959",
+        "b2441405eeab846474779b008fbdcea028b0003cf64485489c1916884b347122"
+      ]
+    },
+    {
+      "id": "chrome-160-dev-1120",
+      "topic": "Chrome 160 Dev 各平台",
+      "snapshots": [
+        "31dd0e51250f8bcedec397e160137837f49ce2bd21ff7022170b6f591c87ea94",
+        "88356570ca76e1e724b5055f9aa2ce78c5e809f857379e02b7657f348ac61e70"
+      ]
+    },
+    {
+      "id": "chrome-159-beta-1124",
+      "topic": "Chrome 159 Beta 各平台（第二轮）",
+      "snapshots": [
+        "e53de8efef7aa0693169048d0e2c6a383f5fe6a9a8a335266c60f3be8850f08e",
+        "db8b691ed3d4432b64889352edb6ac8cfe89e0e949ab2677176d1672612856c3"
+      ]
+    },
+    {
+      "id": "chrome-159-early-stable-1124",
+      "topic": "Chrome 159 早期稳定版（第二轮）",
+      "snapshots": [
+        "301dc5fa5dad845442de3c4586fe84f069421c52ec0002390fe68bfe1ef6e4fa",
+        "c5202f4d5f479e5734849b10df18636e5ac6ce64a71095240582ad11cb2f1daa"
+      ]
+    },
+    {
+      "id": "pnpm-security-1117",
+      "topic": "pnpm 11.x 与 12.x 同一个安全修复的平行版本",
+      "snapshots": [
+        "989b3894ee25f1c5258aacdca93c2e2af2828ee9a322bb1938c31d0724a22a76",
+        "7b1da050d276dbeb5d614e6c5198f41a6269d6ba953c29363278c69b0f5ac5b2"
+      ]
+    },
+    {
+      "id": "pnpm-1122",
+      "topic": "pnpm 12.23 / 11.29 平行版本与 pnpr 同步移除 platform variants",
+      "snapshots": [
+        "6916753263b113471451f3c8f167ccf0d1af1b07886d92aca049b10c231a0e2b",
+        "b42212ebf766a73eb63117607e6fb1a19f76476174c9c3cff268c9728827f4eb",
+        "667755fcf5c57e95be10fd82740d756599f86c52528a9a69876cfb7d191a2ce0"
+      ]
+    },
+    {
+      "id": "node-27-alpha-0.1",
+      "topic": "Node.js 27 alpha 0.1.x：两条发布与博客转发（博客正文为空）",
+      "snapshots": [
+        "fb2c3f09a4bd871379c13c21dfe8b8cbb0709aeb582067bc558913b5829a8a6d",
+        "8ce92602ddd48944d37800074606324d63c649e6c1daee1c4f994cd488737bb7",
+        "e37f3b638bbb5bac2b4f683aebc20ab05d5b1a8f3186105edce4a83eebaa4ae4"
+      ]
+    },
+    {
+      "id": "node-27-alpha-0.2",
+      "topic": "Node.js 27 alpha 0.2.0 发布与博客转发（博客正文为空）",
+      "snapshots": [
+        "9790250e0b918d4820e8bfc0cdf3d5609c4f2f943ab4be8f50730d0df8f0b18b",
+        "4561eaf2752d85640a905c76d198c9bc0958abea7845a6809cbba270f5dc5857"
+      ]
+    },
+    {
+      "id": "gitlab-19.6",
+      "topic": "GitLab 19.6：发布说明与博客（博客正文为空）",
+      "snapshots": [
+        "3f98702c75583ba503f0351aadf9f3533b0cad1ec0ef84daefecadc1c2aee3ba",
+        "eaa60decdc65cd6476238b6ab8fc7e2e238b25a414eaea2d2c1d6000c9c1b24c"
+      ]
+    },
+    {
+      "id": "needrestart",
+      "topic": "needrestart 安全更新及其回归修复",
+      "snapshots": [
+        "5774c2bc22ea08624c7d50adad28886374989ad6548b938f17318ee519fbf8df",
+        "3b2b2957168d9b43493e52844388c4ad093bfe724b87316a07faae6ff2b14650"
+      ]
+    },
+    {
+      "id": "siemens-node2shell",
+      "topic": "两条西门子公告的摘要相同，都在说 10 月的 Node2Shell",
+      "snapshots": [
+        "7ad0721cebf23a24f4d8a809dc9bf3b17a49a7d4cdd257c5ddaf3af465d43c97",
+        "4b1c7bbc3f3b83e1d4f2682ed34fe5bf3de6b693b116fa429a273a728d66a131"
+      ]
+    },
+    {
+      "id": "kernel-1123",
+      "topic": "11-23 同时发布的 7 个内核稳定 / 长期支持版本（正文只有版本号）",
+      "snapshots": [
+        "26a9b5f31d5ccd98213f6ae7e3cbf5ae593143f655f08e7ae185bddab0b1f609",
+        "634efdb2a26aacf68a955bf536a700acdfae78704e0df25dc08e6b6fc0bead1f",
+        "de648bd95c2f32205a68ac2365c27b409a4dbbfa931b5dbce9d462eb80e3d529",
+        "fdd364abc2adde260cc8ba57ff2d07ca0304f25bc3d3cffe04080d794643484b",
+        "b9c11738089e49d7305d6abe12faa1a6707d84b0044595e9946a3215a2b45dcd",
+        "9e81db17179002fe81c76a0943077ede7827885e2730cef5b6889d10c7500f6a",
+        "44220c2510c1878f4338fa26c2b1114d350b33ed22651621e6ee74b33c22f25d"
+      ]
+    },
+    {
+      "id": "k8s-patch-1125",
+      "topic": "Kubernetes 三条平行补丁版本（正文只有 CHANGELOG 链接）",
+      "snapshots": [
+        "e4e0e52b9e1e7483ff4c77557f1fc7d1727faa192d7eeeba6426c7b75d151c75",
+        "e24585fa89ae37fcd552bb89095eeaa06a55dfaf28fca5418ac440ae668ff792",
+        "a7401fc6eaa59a5b1e0170d6e6d55ebc773a947eb69deaa7ebdcd4ea06fea285"
+      ]
+    },
+    {
+      "id": "debian-mozilla-1125",
+      "topic": "Firefox ESR 与 Thunderbird 的同一批 Mozilla 安全修复",
+      "snapshots": [
+        "139acdd24d65fab825d52fc8dd9388b1ef29e61ddbdfcca5a21702a543cea1f5",
+        "26ec5ff8d8d797a238b482d42f17f478c8b613a5c68ce9adb0a15132b2a9a3ba"
+      ]
+    },
+    {
+      "id": "vite-8.4",
+      "topic": "Vite 8.4.0-beta.2 与 8.4.0 正式版（特性列表大量重合）",
+      "snapshots": [
+        "5253d6afe8b37e1aecddbf9023eea26bda8872be4f59dafbb20f351d13b71a0d",
+        "f15fab51d857a91abc5f1e9e9f27a2280381f7183479eef4cbf1e2da6f3c0ba3"
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "topic": "Gemini 4 Neon 上架 GitHub Copilot 与 GitLab Duo（厂商转述同一发布）",
+      "snapshots": [
+        "1e7b3b771a6c776c0eb62cecf6994b1e31c1a54b23b1ca22119579b7e9d34084",
+        "c7a7d5a7cba1a37c7997d7fc1efa9d4e1601c43735c85bc3196705c1edd754ac"
+      ]
+    }
+  ],
+  "followUps": [
+    {
+      "topic": "nginx 安全修复",
+      "before": [
+        "fb537d491a869dfbffc632e2c69eb0f6ba0111e228be13400c3e032c22fa9b0c",
+        "00524cd3cbf1933d28d2facaff5e1e6b7d3142fd9cb455e9aa0c7957da359e62",
+        "cc276009a17d473c924dbe1a0a9f3f8402ec6b2daf9a2cc1a62ecc674c4aa524"
+      ],
+      "after": [
+        "ae34b0bf801e7837b0023401e0ea65a5561525389dc1c3a8634619ad0d3b4a08"
+      ]
+    },
+    {
+      "topic": "Chrome 158 稳定版与 Debian chromium",
+      "before": [
+        "bd0f97b9f6cd68c2bb322087d6ea0b75417a3229200da1b77290cdfcc57284d2",
+        "f6aa5c948bf0dbf8ae237aa1a660a72420a09e086776b64219ec26ae7adf062a",
+        "33cea0fb9b3d6ab10c28137f787207447a475b3418a73bd223df27ce0dd572be",
+        "bc50acc128347c908131d320981da92b149f68c89392ae06b18cdcf6722599bc"
+      ],
+      "after": [
+        "761d03a218b9b11723e2221a306c2401400cd4712af74a132f990709595ba583",
+        "d6b2a3296a4b708c4c0daa833200c3eda464ad0633b544d7e8762e865fc93488",
+        "56f1d01a6707ba8c7ac3d85929fe39028081b1922997508237c6fd1bfd132791",
+        "bb4952c70a12f326e1d1bcd89ff1a1ab154c0fe626dd758f3341dda12e1de1ac",
+        "0f14c2e951e81d2dfdfbeec5b059db7682cd77e77edb12e459d9ab97cee66697",
+        "f2d3b20b5a2f353766cfc27235f4b8e0d1bc96139506d702308cc55c7fe344d7",
+        "7f9681e03f69978b1bfb5f8c8b57b363aa70b2a88a48da0dbd9eda835b4dcefd"
+      ]
+    },
+    {
+      "topic": "Chrome 159 Beta / 早期稳定版",
+      "before": [
+        "7c68b8bfedc8fd433c51a75cd67a10b7220e95e2bf160d00a815e140b830f4cc",
+        "8f8d36f124b0e241ca0ab0926dce9b66a02cb49376eba4b028f438e9a64a472c",
+        "f7be5d866f830cf603f8ee4f1773180322ae267a47906828303f96a50fc8caa2",
+        "19078770107bfeacf4a87b7311a6f188ed0ea5aba9087e0daddad98778ca1959",
+        "b2441405eeab846474779b008fbdcea028b0003cf64485489c1916884b347122"
+      ],
+      "after": [
+        "e53de8efef7aa0693169048d0e2c6a383f5fe6a9a8a335266c60f3be8850f08e",
+        "301dc5fa5dad845442de3c4586fe84f069421c52ec0002390fe68bfe1ef6e4fa",
+        "db8b691ed3d4432b64889352edb6ac8cfe89e0e949ab2677176d1672612856c3",
+        "c5202f4d5f479e5734849b10df18636e5ac6ce64a71095240582ad11cb2f1daa"
+      ]
+    },
+    {
+      "topic": "pnpm 发布与安全修复",
+      "before": [
+        "160beec72e3f0aa4ef116b62bf1237365a6ddfd449afc05ba1fb842a85be4fa0",
+        "b6184aba19a9afcdf0f9225ed0fb64be88380dcd7c6c44854213852152f20a0d",
+        "989b3894ee25f1c5258aacdca93c2e2af2828ee9a322bb1938c31d0724a22a76",
+        "7b1da050d276dbeb5d614e6c5198f41a6269d6ba953c29363278c69b0f5ac5b2"
+      ],
+      "after": [
+        "4f76ab839a6dcb1f3e6fe0bbc4bc2461028e9143bdd21272f67cee04d3944270",
+        "6916753263b113471451f3c8f167ccf0d1af1b07886d92aca049b10c231a0e2b",
+        "667755fcf5c57e95be10fd82740d756599f86c52528a9a69876cfb7d191a2ce0",
+        "b42212ebf766a73eb63117607e6fb1a19f76476174c9c3cff268c9728827f4eb",
+        "7c23f18075e5c2d704703cb95dfb91e8cb7c2e1cbb22b0527fb3ec88185dfcf9"
+      ]
+    },
+    {
+      "topic": "Node.js 27 alpha",
+      "before": [
+        "fb2c3f09a4bd871379c13c21dfe8b8cbb0709aeb582067bc558913b5829a8a6d",
+        "8ce92602ddd48944d37800074606324d63c649e6c1daee1c4f994cd488737bb7",
+        "e37f3b638bbb5bac2b4f683aebc20ab05d5b1a8f3186105edce4a83eebaa4ae4"
+      ],
+      "after": [
+        "9790250e0b918d4820e8bfc0cdf3d5609c4f2f943ab4be8f50730d0df8f0b18b",
+        "4561eaf2752d85640a905c76d198c9bc0958abea7845a6809cbba270f5dc5857"
+      ]
+    },
+    {
+      "topic": "Docker Compose",
+      "before": [
+        "6c330503b598fa6a99fed0b3b2a62dfbd8af2f0ed944e2652582b54e7e5b2f34",
+        "7697fc0fdbd0755c240c93e2530a013e4a9342f5b63345c9627529eca7f3c70d"
+      ],
+      "after": [
+        "bf777f0331e9225669a42b083aa383816e83ce19013c8e112958795b4b855fac"
+      ]
+    },
+    {
+      "topic": "Copilot code review",
+      "before": [
+        "a02fe472f6542ecbce54c94ebbc8b1d72a273ca9dc62a8f35c353b99136374c7"
+      ],
+      "after": [
+        "e85747d4a6e05c549ea0ed087b2fbd8da40d37394a32e1788e421dcbb3c06aa9"
+      ]
+    },
+    {
+      "topic": "GitHub secret scanning",
+      "before": [
+        "bd30a721478ff69d8ea4b90d41126982bebcf0dddd369e19a61bff5f7cdbe756"
+      ],
+      "after": [
+        "074a1a017fdc07664d24037015c7e0bc6792e9d0478f7468fb96d1a8246c849e"
+      ]
+    },
+    {
+      "topic": "Rails 每周更新",
+      "before": [
+        "850c247cf2690b8c66788e6ab423ce8ceb0a110e3384ad094f67131d4324206a"
+      ],
+      "after": [
+        "8f40d7111f96388c09826611eac0aa1972b7dc883d2d515eb33e97fa4c4d28f6"
+      ]
+    },
+    {
+      "topic": "Gemini 4 Neon",
+      "before": [
+        "1e7b3b771a6c776c0eb62cecf6994b1e31c1a54b23b1ca22119579b7e9d34084"
+      ],
+      "after": [
+        "c7a7d5a7cba1a37c7997d7fc1efa9d4e1601c43735c85bc3196705c1edd754ac"
+      ]
+    },
+    {
+      "topic": "CISA KEV 例行增补",
+      "before": [
+        "310b640de850e39326e5af09fb1a0bbc276d4f3368f370df393b2ce152ea40a0",
+        "5fe6952db9663404c7d1d05f60b4e8a97efc6a5effa6da98b98f8a466148c836",
+        "907da0d73890558e38bda0995517da01f5d5d8658e90e6b465b417c0b03664e1"
+      ],
+      "after": [
+        "3fe496cbedb3966b7b76d9b90fc6b023528777994cb3b81dc227bb146f32a5b8",
+        "7b07ecdcf394cb10be191174e95fe1928e34eed77fd2fdf8ef9c003e751d5e1e",
+        "8e8067500183c7bdb9aa4379e6f68e3d212e7dd18e18b91d29580f0552e66f19",
+        "fe1d92b1f96bcfa7cf633dbc818454b1740f3731e6ee968fa31d33ba701270a3"
+      ]
+    },
+    {
+      "topic": "Debian roundcube",
+      "before": [
+        "9c207eb72ae10e4d354360e6dafd2f8b961934f490fd544394c638f397966384"
+      ],
+      "after": [
+        "fe81f5b97f02259a8c77c6470b1ab0df37256907728df1a6597f9e6d4d88a20f"
+      ]
+    },
+    {
+      "topic": "OpenJDK 28 构建标签",
+      "before": [
+        "bd9243202c5744abcea0350c2d613d6e2fdf4502432c070d9d9ae44e6a28723b"
+      ],
+      "after": [
+        "24be4ea599b2385e372e4b2951d40a4a9803351a1af3ea60c71b9ecb20c2ddfe"
+      ]
+    },
+    {
+      "topic": "ChromeOS 稳定版",
+      "before": [
+        "33cea0fb9b3d6ab10c28137f787207447a475b3418a73bd223df27ce0dd572be"
+      ],
+      "after": [
+        "0f14c2e951e81d2dfdfbeec5b059db7682cd77e77edb12e459d9ab97cee66697"
+      ]
+    }
+  ]
+}

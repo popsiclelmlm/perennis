@@ -1,0 +1,4 @@
+webassembly published a deprecation notice (item 41).
+In version 5.8, the certificate store double counts duplicate headers during rolling upgrades.
+Separately, the connection pool deadlocks on remote bundles with tracing disabled.
+Operators should pin the previous minor version and review webassembly_option_41 before upgrading.

@@ -1,0 +1,4 @@
+linux published a design proposal (item 87).
+In version 3.6, the build cache misreports remote bundles after clock skew.
+Separately, the connection pool eagerly compacts unsigned timestamps during rolling upgrades.
+Operators should rotate the affected keys and review linux_option_87 before upgrading.

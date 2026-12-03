@@ -1,0 +1,52 @@
+{
+  "important": [
+    {
+      "snapshot": "075166949fe8738c9c135da7eafd4eba244b8f2390af14cb5cddb2266f8478b9",
+      "why": "rust release notes"
+    },
+    {
+      "snapshot": "615cb745bb8e0467e5014bf656fe8d512615786896937245367d29c28cca2dfc",
+      "why": "node design proposal"
+    },
+    {
+      "snapshot": "0575e72e579ed38165979c914b89f05e2467785b51ef6bead64f12ac1cc36e62",
+      "why": "node release notes"
+    },
+    {
+      "snapshot": "34fca24d2b6fdac604cd5fee9202d529fcbe918428a33b42cdccc38cbf1e2b5e",
+      "why": "node release notes"
+    },
+    {
+      "snapshot": "967ae868aa9b4d940c6ebf1ac5110455904d58b0d161dcdb821d7e2254fec783",
+      "why": "kubernetes security advisory"
+    },
+    {
+      "snapshot": "04a23dbbf7944c8c70fbbd00ca78ab062397f4ad4cff99c6e09bdf8d1ebae828",
+      "why": "kubernetes deprecation notice"
+    },
+    {
+      "snapshot": "f567f7a76b4be99d1216f742d648306cbf91d0be54c023da78cb8d0796cf9fea",
+      "why": "rust deprecation notice"
+    },
+    {
+      "snapshot": "141658d924175c9daaa8ae37c07251301222cd1daf389b2c06ae6300d8d84602",
+      "why": "rust release notes"
+    },
+    {
+      "snapshot": "a4b40c6c26a658c31d55449a2caa8a57b09130846c5a132b8850d6d9a07b476b",
+      "why": "linux release notes"
+    },
+    {
+      "snapshot": "0d52b7fb76be347dcff5310b313c0234b18b90cec59da366fcdc21da0ec59401",
+      "why": "postgres release notes"
+    },
+    {
+      "snapshot": "ab16a6f731aceaf08425e69dfbede6f67851f870521bbf9cf8c697c27ed03eed",
+      "why": "kubernetes deprecation notice"
+    },
+    {
+      "snapshot": "c4f1bab9834e84172c571a01179e7879b8be6d6bec1a3e16391d38ec6a1a68d5",
+      "why": "kubernetes performance regression"
+    }
+  ]
+}

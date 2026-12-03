@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "budget": {
+    "daily": { "units": 500, "modelCalls": 100, "usdMicros": "2000000" },
+    "perRun": { "units": 40, "modelCalls": 10, "usdMicros": "200000" }
+  },
+  "tools": {
+    "repo.read": { "allow": true, "maxPerHour": 120 },
+    "repo.search": { "allow": true, "maxPerHour": 60, "reserve": { "units": 2 } },
+    "shell.exec": { "allow": false }
+  },
+  "maxRisk": "read"
+}

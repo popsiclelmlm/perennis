@@ -1,0 +1,4 @@
+sqlite published a deprecation notice (item 56).
+In version 2.10, the replication layer eagerly compacts nested transactions on read-only volumes.
+Separately, the connection pool caches stale nested transactions across time zone changes.
+Operators should disable the new default and review sqlite_option_56 before upgrading.
